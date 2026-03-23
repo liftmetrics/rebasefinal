@@ -1,30 +1,24 @@
 # Rebase (rebase-v1)
 
-Next.js site lives in **`frontend/`**.
+Next.js app in **`frontend/`**.
 
 ## Deploy on Vercel
 
-**Root Directory must be `frontend`.**
+**Deep dive / troubleshooting:** [`docs/VERCEL-QA.md`](docs/VERCEL-QA.md)
 
-1. Project → **Settings** → **General** → **Root Directory** → enter **`frontend`** → Save.
-2. Leave **Install Command** and **Build Command** empty (defaults: `npm install` and `npm run build` run **inside** `frontend/`).
+### Quick setup
 
-Do **not** set a root `vercel.json` install command like `npm install --prefix frontend` while Root Directory is `frontend` — that makes npm look for `frontend/frontend/package.json` and fails.
+1. **Root Directory:** **`frontend`** (recommended) or leave **empty** (repo root).
+2. **Framework → Install Command & Build Command:** turn **Override OFF** so **`vercel.json`** is used:
+   - Root Directory **`frontend`** → reads **`frontend/vercel.json`** → runs **`sh ../scripts/vercel-install.sh`** / **`vercel-build.sh`**.
+   - Root Directory **empty** → reads root **`vercel.json`** → runs **`sh scripts/vercel-install.sh`** / **`vercel-build.sh`**.
 
-The repo root **`package.json`** still lists **`next`** for local/monorepo scripts; Vercel uses **`frontend/package.json`** once Root Directory is set.
+Those shell scripts call **`npm install --prefix <absolute-path-to/frontend>`**, so they work whether Vercel’s cwd is the repo root or `frontend/` — they **never** produce `frontend/frontend/`.
 
-After connecting the Git repo, redeploy. Env vars for Supabase belong in Vercel → Settings → Environment Variables (see `frontend/lib/supabaseClient.ts`).
+### If you still see `npm install --prefix frontend` in the log
 
-### If you see: `npm install --prefix frontend` → exit 254 / `frontend/frontend/package.json`
+That string is almost certainly still set under **Framework Settings** with **Override ON**. It overrides `vercel.json`. **Turn Override off** or paste the commands from the table in **`docs/VERCEL-QA.md`** section **B**.
 
-That command only works from the **repo root**. If **Root Directory** is **`frontend`**, npm runs **inside** `frontend/` already, so `--prefix frontend` wrongly becomes `frontend/frontend/`.
+Local monorepo scripts (`npm run build --prefix frontend` from repo root) are unchanged in root **`package.json`**.
 
-**Fix:**
-
-1. Vercel → your project → **Settings** → **General** (or **Build and Deployment**).
-2. Find **Build & Development Settings** → **Install Command**.
-3. **Turn off** the override (use “Default” / empty) **or** set it to exactly: `npm install` (no `--prefix`).
-4. Same for **Build Command**: default or `npm run build` only.
-5. Save and **Redeploy**.
-
-This repo includes **`frontend/vercel.json`** with `npm install` + `npm run build` so the correct commands are versioned when Root Directory = `frontend`. If the dashboard still overrides them, clear the dashboard override as above.
+Supabase env vars: Vercel → Environment Variables; see **`frontend/lib/supabaseClient.ts`**.
