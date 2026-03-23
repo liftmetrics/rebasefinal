@@ -1,10 +1,15 @@
 import fs from "fs";
 import path from "path";
+import { fileURLToPath } from "url";
 import matter from "gray-matter";
 
-/** Static path under cwd so Turbopack doesn’t trace the whole repo (see next.config + blog build warning). */
+/**
+ * Resolve blog markdown from this file’s location (not process.cwd()) so Turbopack
+ * doesn’t trace the whole repo / next.config for NFT output.
+ */
 const BLOG_DIR = path.join(
-  /*turbopackIgnore: true*/ process.cwd(),
+  path.dirname(fileURLToPath(import.meta.url)),
+  "..",
   "data",
   "blogs"
 );
