@@ -1104,11 +1104,45 @@ html.light .mobile-nav-backdrop {
   -webkit-backdrop-filter: blur(20px);
 }
 
+/* Open menu: dedicated full-screen layer — solid near-black, no blur, same in light/dark site theme */
+.mobile-nav-backdrop--layer {
+  background: #0a0a0a;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+html.light .mobile-nav-backdrop--layer {
+  background: #0a0a0a;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
 .mobile-nav-panel {
   isolation: isolate;
 }
+
+.mobile-nav-panel--layer {
+  background: #0a0a0a;
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Default / legacy link active (e.g. if reused elsewhere) */
 .mobile-nav-link--active {
   color: var(--color-accent);
+}
+
+/* Overlay menu: large primary nav — high contrast white scale + accent active */
+.mobile-nav-panel--layer .mobile-nav-link--layer-idle {
+  color: rgba(255, 255, 255, 0.82);
+}
+.mobile-nav-panel--layer .mobile-nav-link--layer-idle:hover {
+  color: #ffffff;
+}
+.mobile-nav-panel--layer .mobile-nav-link--active {
+  color: var(--color-accent);
+}
+.mobile-nav-panel--layer .mobile-nav-link--active:hover {
+  filter: brightness(1.12);
 }
 
 @media (prefers-reduced-motion: reduce) {

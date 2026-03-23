@@ -22,9 +22,10 @@ interface MobileNavProps {
 }
 
 /**
- * Rivor-inspired full-screen mobile menu: GSAP timeline (backdrop + panel + staggered
- * links + close control), pseudo-element hamburger with hover lift, body scroll lock
- * via fixed + scroll position restore. Keeps Rebase tokens and typography.
+ * Rivor-inspired full-screen mobile menu: pseudo-element hamburger (closed state);
+ * open state is a solid near-black overlay layer with white type (same in light/dark
+ * site theme). GSAP timeline: backdrop fade, panel fade+slide, staggered links,
+ * close control; body scroll lock + restore on close.
  */
 export function MobileNav({ links }: MobileNavProps) {
   const pathname = usePathname();
@@ -58,13 +59,17 @@ export function MobileNav({ links }: MobileNavProps) {
       linksWrap.querySelectorAll("[data-mobile-nav-link]")
     );
 
-    gsap.set(panel, { pointerEvents: "none", autoAlpha: 0 });
+    gsap.set(panel, {
+      pointerEvents: "none",
+      autoAlpha: 0,
+      y: 28,
+    });
     gsap.set(backdrop, {
       pointerEvents: "none",
       autoAlpha: 0,
-      y: -24,
-      rotate: -0.8,
-      scale: 0.98,
+      y: 0,
+      rotate: 0,
+      scale: 1,
     });
     gsap.set(linkEls, { autoAlpha: 0, y: 14, scale: 0.97 });
     gsap.set(closeBtn, { autoAlpha: 0, y: -10, scale: 0.95 });
@@ -79,28 +84,25 @@ export function MobileNav({ links }: MobileNavProps) {
     });
 
     tl.to(
+      backdrop,
+      {
+        autoAlpha: 1,
+        pointerEvents: "auto",
+        duration: 0.5,
+        ease: "power2.out",
+      },
+      0
+    ).to(
       panel,
       {
         autoAlpha: 1,
         pointerEvents: "auto",
-        duration: 0.45,
-        ease: "power2.out",
+        y: 0,
+        duration: 0.58,
+        ease: "rebaseMenu",
       },
-      0
+      0.05
     )
-      .to(
-        backdrop,
-        {
-          autoAlpha: 1,
-          pointerEvents: "auto",
-          y: 0,
-          rotate: 0,
-          scale: 1,
-          duration: 0.55,
-          ease: "rebaseMenu",
-        },
-        0.06
-      )
       .to(
         linkEls,
         {
@@ -168,7 +170,6 @@ export function MobileNav({ links }: MobileNavProps) {
     document.body.style.width = "100%";
     document.body.style.overflow = "hidden";
 
-    gsap.set(backdrop, { scale: 0.98 });
     tl.timeScale(1).play(0);
     panel.style.pointerEvents = "auto";
   }, []);
@@ -220,7 +221,7 @@ export function MobileNav({ links }: MobileNavProps) {
 
       <div
         ref={backdropRef}
-        className="mobile-nav-backdrop fixed inset-0 z-[1095]"
+        className="mobile-nav-backdrop mobile-nav-backdrop--layer fixed inset-0 z-[1095]"
         aria-hidden
         onClick={closeMenu}
       />
@@ -232,29 +233,29 @@ export function MobileNav({ links }: MobileNavProps) {
         aria-modal="true"
         aria-label="Navigation menu"
         data-lenis-prevent
-        className="mobile-nav-panel theme-dark fixed inset-0 z-[1100] flex flex-col pointer-events-none"
+        className="mobile-nav-panel mobile-nav-panel--layer fixed inset-0 z-[1100] flex min-h-[100dvh] flex-col pointer-events-none"
       >
         <div
-          className="flex h-16 shrink-0 items-center justify-between px-6"
+          className="mobile-nav-panel__header flex h-[4.5rem] shrink-0 items-center justify-between px-6 sm:px-8"
           style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top))" }}
         >
           <Link
             href="/"
-            className="mobile-nav-panel__brand flex items-center gap-2.5 rounded text-text-primary"
+            className="mobile-nav-panel__brand flex items-center gap-2.5 rounded text-white"
             onClick={closeMenu}
             aria-label="Rebase — home"
           >
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
+            <svg width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden>
               <path d="M10 2L18 18H2L10 2Z" fill="currentColor" />
             </svg>
-            <span className="text-[15px] font-bold tracking-[0.04em] text-text-primary">
+            <span className="text-[16px] font-bold tracking-[0.06em] text-white">
               REBASE
             </span>
           </Link>
           <button
             ref={closeBtnRef}
             type="button"
-            className="mobile-nav-close text-text-primary flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-edge bg-surface/50 backdrop-blur-sm transition-colors hover:bg-surface-hover"
+            className="mobile-nav-close mobile-nav-close--layer flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/[0.06] text-white transition-colors duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1)] hover:border-white/40 hover:bg-white/[0.12]"
             aria-label="Close menu"
             onClick={closeMenu}
           >
@@ -274,32 +275,37 @@ export function MobileNav({ links }: MobileNavProps) {
         </div>
 
         <nav
-          className="flex flex-1 flex-col items-center justify-center gap-2 px-6"
-          style={{ paddingBottom: "max(1.5rem, env(safe-area-inset-bottom))" }}
+          className="mobile-nav-panel__nav flex flex-1 flex-col items-center justify-center px-6 sm:px-10"
+          style={{
+            paddingBottom: "max(2rem, env(safe-area-inset-bottom))",
+            paddingTop: "0.5rem",
+          }}
           aria-label="Mobile navigation"
         >
           <div
             ref={linksWrapRef}
-            className="flex w-full max-w-md flex-col items-center gap-1"
+            className="flex w-full max-w-lg flex-col items-stretch gap-2 sm:gap-3"
           >
             {links.map((link) => {
               const isActive =
                 pathname === link.href ||
                 (link.href !== "/" && pathname.startsWith(`${link.href}/`));
               return (
-                <a
+                <Link
                   key={link.href}
                   href={link.href}
                   data-mobile-nav-link
                   onClick={closeMenu}
                   className={cn(
-                    "mobile-nav-link w-full rounded-lg px-4 py-3 text-center text-[clamp(1.5rem,7vw,2rem)] font-semibold tracking-[0.06em] transition-colors duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)]",
-                    "hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-                    isActive ? "mobile-nav-link--active" : "text-text-secondary"
+                    "mobile-nav-link mobile-nav-link--layer w-full rounded-xl px-5 py-4 text-center text-[clamp(1.875rem,8.5vw,2.75rem)] font-bold leading-[1.08] tracking-[0.02em] transition-colors duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] sm:py-5",
+                    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[rgba(255,255,255,0.5)]",
+                    isActive
+                      ? "mobile-nav-link--active"
+                      : "mobile-nav-link--layer-idle"
                   )}
                 >
                   {link.label}
-                </a>
+                </Link>
               );
             })}
           </div>
