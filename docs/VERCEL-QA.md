@@ -9,7 +9,7 @@
 | **Build Command override** | **Off** → `npm run build` |
 | **Framework** | Next.js |
 
-There is **no** `vercel.json` in the repo; nothing in git overrides Vercel’s Next.js defaults.
+**`frontend/vercel.json`** sets `"installCommand": "npm install"` and `"buildCommand": "npm run build"` (no `--prefix`). If the deploy log still shows `npm install --prefix frontend`, the **Vercel dashboard** is overriding this — see **`VERCEL-DASHBOARD-FIX.md`**.
 
 ## `frontend/frontend/package.json` / exit 254
 
@@ -22,9 +22,9 @@ There is **no** `vercel.json` in the repo; nothing in git overrides Vercel’s N
 ## Repo check
 
 ```bash
-rg "vercel\.json|vercel-install|vercel-build" --glob '!node_modules'
+rg "prefix frontend" --glob '!node_modules'
 ```
 
-You should **not** see project-level install/build scripts for Vercel except this doc and README.
+Only root **`package.json`** local scripts and these docs should mention `--prefix frontend`; **`frontend/vercel.json`** must not.
 
 Root **`package.json`** `--prefix frontend` appears only in **local** scripts (`npm run build --prefix frontend`); Vercel does not use those unless you wrongly point Build Command at them.
