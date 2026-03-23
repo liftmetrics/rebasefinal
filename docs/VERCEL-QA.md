@@ -33,6 +33,16 @@ Root **`package.json`** `--prefix frontend` appears only in **local** scripts (`
 
 When Vercel **Password Protection** is not available on the plan, the app enforces a lightweight gate at the network edge via **`frontend/proxy.ts`** (Next.js 16’s name for the file that used to be `middleware.ts`).
 
+### If the live site does **not** ask for a password
+
+The gate is **off** whenever **`SITE_PASSWORD`** is missing or empty in the **deployment environment**. Common causes:
+
+1. **Variable only exists in `.env.local` on your laptop** — that file is **not** used by Vercel’s Edge runtime for `proxy.ts`. You must add the same name in the Vercel UI. See [Vercel: Environment variables](https://vercel.com/docs/projects/environment-variables) and [Next.js discussion of Edge + `.env`](https://github.com/vercel/next.js/issues/67296).
+2. **Variable is scoped to the wrong environment** — e.g. only **Preview** is checked but you are opening the **Production** URL (or the reverse). Edit the variable and enable **Production**, **Preview**, and/or **Development** as needed.
+3. **No redeploy after saving** — save the variable, then **Deployments → … → Redeploy** (optionally “Clear cache and redeploy”).
+
+During `next build` on Vercel, the build log prints a **`[rebase] SITE_PASSWORD is unset`** warning when the gate will be disabled for that deployment.
+
 | Vercel env var | Required | Notes |
 |----------------|----------|--------|
 | **`SITE_PASSWORD`** | To enable the gate | Non-empty string. Visitors are redirected to `/site-password`, then receive an **httpOnly** cookie after a correct submission. |
