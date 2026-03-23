@@ -6,7 +6,7 @@ import {
 import { BlogHero } from "@/components/blog/blog-hero";
 import { BlogDetail } from "@/components/blog/blog-detail";
 
-const allBlogs = getMarkdownData("data/blogs");
+const allBlogs = getMarkdownData();
 
 export async function generateStaticParams() {
   return allBlogs.map((post) => ({ slug: post.slug }));
@@ -18,7 +18,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const blog = getMarkdownContent("data/blogs", slug);
+  const blog = getMarkdownContent(slug);
   return {
     title: `${blog.data.title} | Rebase Blog`,
     description: blog.data.description,
@@ -31,7 +31,7 @@ export default async function BlogDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const blog = getMarkdownContent("data/blogs", slug);
+  const blog = getMarkdownContent(slug);
 
   const related = allBlogs
     .filter((b) => b.slug !== slug)

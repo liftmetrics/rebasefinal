@@ -2,6 +2,13 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 
+/** Static path under cwd so Turbopack doesn’t trace the whole repo (see next.config + blog build warning). */
+const BLOG_DIR = path.join(
+  /*turbopackIgnore: true*/ process.cwd(),
+  "data",
+  "blogs"
+);
+
 export interface BlogPost {
   slug: string;
   content: string;
@@ -13,8 +20,8 @@ export interface BlogPost {
   [key: string]: unknown;
 }
 
-export function getMarkdownData(folder: string): BlogPost[] {
-  const dir = path.join(process.cwd(), folder);
+export function getMarkdownData(): BlogPost[] {
+  const dir = BLOG_DIR;
   const files = fs.readdirSync(dir).filter((f) => f.endsWith(".md"));
 
   return files.map((file) => {
@@ -28,8 +35,8 @@ export function getMarkdownData(folder: string): BlogPost[] {
   });
 }
 
-export function getMarkdownContent(folder: string, slug: string) {
-  const file = path.join(process.cwd(), folder, `${slug}.md`);
+export function getMarkdownContent(slug: string) {
+  const file = path.join(BLOG_DIR, `${slug}.md`);
   const raw = fs.readFileSync(file, "utf8");
   return matter(raw);
 }

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     "Insights on AI-native websites, growth infrastructure, and modern digital strategy.",
 };
 
-const blogs = getMarkdownData("data/blogs");
+const blogs = getMarkdownData();
 
 export default function BlogPage() {
   return (
