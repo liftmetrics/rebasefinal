@@ -1,6 +1,7 @@
 "use client";
 
 import gsap from "gsap";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   useCallback,
@@ -193,7 +194,8 @@ export function MobileNav({ links }: MobileNavProps) {
   }, []);
 
   useEffect(() => {
-    if (isMenuOpenRef.current) closeMenu();
+    if (!isMenuOpenRef.current) return;
+    queueMicrotask(() => closeMenu());
   }, [pathname, closeMenu]);
 
   useEffect(() => {
@@ -236,7 +238,7 @@ export function MobileNav({ links }: MobileNavProps) {
           className="flex h-16 shrink-0 items-center justify-between px-6"
           style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top))" }}
         >
-          <a
+          <Link
             href="/"
             className="mobile-nav-panel__brand flex items-center gap-2.5 rounded text-text-primary"
             onClick={closeMenu}
@@ -248,7 +250,7 @@ export function MobileNav({ links }: MobileNavProps) {
             <span className="text-[15px] font-bold tracking-[0.04em] text-text-primary">
               REBASE
             </span>
-          </a>
+          </Link>
           <button
             ref={closeBtnRef}
             type="button"

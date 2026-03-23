@@ -2,7 +2,7 @@
 
 import { ReactLenis, useLenis } from "lenis/react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { type ReactNode, useEffect } from "react";
+import { Suspense, type ReactNode, useEffect } from "react";
 
 function LenisScrollReset() {
   const pathname = usePathname();
@@ -19,7 +19,9 @@ function LenisScrollReset() {
 export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   return (
     <ReactLenis root options={{ duration: 1.2, smoothWheel: true }}>
-      <LenisScrollReset />
+      <Suspense fallback={null}>
+        <LenisScrollReset />
+      </Suspense>
       {children}
     </ReactLenis>
   );

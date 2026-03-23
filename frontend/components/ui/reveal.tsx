@@ -28,7 +28,7 @@ export function Reveal({
     ).matches;
 
     if (prefersReduced) {
-      setVisible(true);
+      queueMicrotask(() => setVisible(true));
       return;
     }
 

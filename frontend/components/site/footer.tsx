@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 /*
  * Footer is theme-locked dark — identical appearance in both dark and light mode.
  * Uses data-theme="locked-dark" + explicit background so it never inverts.
@@ -57,7 +59,7 @@ export function Footer() {
 
           {/* Brand column */}
           <div className="col-span-2 md:col-span-1">
-            <a
+            <Link
               href="/"
               className="inline-flex items-center gap-2.5 rounded"
               aria-label="Rebase — home"
@@ -69,7 +71,7 @@ export function Footer() {
               <span className="text-[14px] font-bold tracking-[0.04em]" style={{ color: C.primary }}>
                 REBASE
               </span>
-            </a>
+            </Link>
             <p
               className="mt-4 text-[14px] leading-[1.6] max-w-[240px]"
               style={{ color: C.secondary }}

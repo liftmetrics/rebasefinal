@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { useScrollDirection } from "@/lib/motion";
 import { MobileNav } from "./mobile-nav";
@@ -123,7 +124,7 @@ export function Nav() {
           className="mx-auto flex h-20 max-w-[1200px] items-center justify-between px-6 lg:px-8"
         >
           {/* Logo */}
-          <a
+          <Link
             href="/"
             className="flex items-center gap-2.5 rounded text-text-primary"
             aria-label="Rebase — home"
@@ -132,7 +133,7 @@ export function Nav() {
             <span className="text-[15px] font-bold tracking-[0.04em] text-text-primary">
               REBASE
             </span>
-          </a>
+          </Link>
 
           {/* Desktop links */}
           <div className="hidden md:flex items-center gap-8">
