@@ -72,7 +72,7 @@ export function MobileNav({ links }: MobileNavProps) {
       scale: 1,
     });
     gsap.set(linkEls, { autoAlpha: 0, y: 14, scale: 0.97 });
-    gsap.set(closeBtn, { autoAlpha: 0, y: -10, scale: 0.95 });
+    gsap.set(closeBtn, { autoAlpha: 0, y: -6, scale: 0.98 });
     gsap.set(openBtn, { autoAlpha: 1, y: 0, scale: 1 });
 
     const tl = gsap.timeline({
@@ -110,7 +110,7 @@ export function MobileNav({ links }: MobileNavProps) {
           y: 0,
           scale: 1,
           duration: 0.62,
-          stagger: { amount: 0.38, ease: "power2.out" },
+          stagger: { amount: 0.24, ease: "power2.out" },
           ease: "rebaseMenu",
         },
         0.14
@@ -121,21 +121,21 @@ export function MobileNav({ links }: MobileNavProps) {
           autoAlpha: 1,
           y: 0,
           scale: 1,
-          duration: 0.48,
-          ease: "back.out(1.6)",
+          duration: 0.52,
+          ease: "rebaseMenu",
         },
-        0.22
+        0.2
       )
       .to(
         openBtn,
         {
           autoAlpha: 0,
-          y: -10,
-          scale: 0.94,
-          duration: 0.42,
-          ease: "back.out(1.6)",
+          y: -8,
+          scale: 0.98,
+          duration: 0.44,
+          ease: "rebaseMenu",
         },
-        0.08
+        0.06
       );
 
     if (
@@ -190,7 +190,7 @@ export function MobileNav({ links }: MobileNavProps) {
     document.body.style.overflow = "";
     window.scrollTo(0, Math.abs(scrollY));
 
-    tl.timeScale(1.15).reverse();
+    tl.timeScale(1.85).reverse();
     panel.style.pointerEvents = "none";
   }, []);
 
@@ -255,21 +255,26 @@ export function MobileNav({ links }: MobileNavProps) {
           <button
             ref={closeBtnRef}
             type="button"
-            className="mobile-nav-close mobile-nav-close--layer flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/[0.06] text-white transition-colors duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1)] hover:border-white/40 hover:bg-white/[0.12]"
+            className="mobile-nav-close mobile-nav-close--rivor"
             aria-label="Close menu"
             onClick={closeMenu}
           >
+            {/* Thin X — scaled up vs prior; matches hamburger bar weight */}
             <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
+              className="mobile-nav-close__icon"
+              width="42"
+              height="42"
+              viewBox="0 0 40 40"
               fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
               aria-hidden
             >
-              <path d="M6 6l12 12M18 6L6 18" />
+              <path
+                d="M8 8l24 24M32 8L8 32"
+                stroke="currentColor"
+                strokeWidth="1.35"
+                strokeLinecap="butt"
+                strokeLinejoin="miter"
+              />
             </svg>
           </button>
         </div>

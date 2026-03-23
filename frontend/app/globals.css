@@ -1083,12 +1083,44 @@ html.light .mobile-nav-trigger::after {
   background: rgba(10, 10, 10, 0.88);
 }
 @media (hover: hover) {
+  .mobile-nav-close--rivor:hover .mobile-nav-close__icon {
+    opacity: 0.88;
+  }
   .mobile-nav-trigger:hover::before {
     top: 19px;
   }
   .mobile-nav-trigger:hover::after {
     bottom: 19px;
   }
+}
+
+/* Rivor-style close: same 56×56 footprint as hamburger; bare thin X, no pill/border */
+.mobile-nav-close--rivor {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  color: #ffffff;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 300ms var(--ease-premium);
+}
+.mobile-nav-close--rivor .mobile-nav-close__icon {
+  display: block;
+  opacity: 1;
+  transition: opacity 300ms var(--ease-premium);
+}
+.mobile-nav-close--rivor:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.45);
+  outline-offset: 4px;
 }
 
 .mobile-nav-backdrop {
@@ -1148,6 +1180,10 @@ html.light .mobile-nav-backdrop--layer {
 @media (prefers-reduced-motion: reduce) {
   .mobile-nav-trigger::before,
   .mobile-nav-trigger::after {
+    transition-duration: 0.01ms;
+  }
+  .mobile-nav-close--rivor,
+  .mobile-nav-close--rivor .mobile-nav-close__icon {
     transition-duration: 0.01ms;
   }
 }
