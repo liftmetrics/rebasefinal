@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/ui/reveal";
-import type { BlogPost } from "@/lib/getMarkdownData";
+import type { BlogPost } from "@/lib/blog/types";
 import { cn } from "@/lib/utils";
 
 function ArrowIcon() {

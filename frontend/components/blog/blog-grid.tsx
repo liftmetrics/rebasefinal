@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Reveal } from "@/components/ui/reveal";
 import { Pagination } from "./pagination";
-import type { BlogPost } from "@/lib/getMarkdownData";
+import type { BlogPost } from "@/lib/blog/types";
 import { cn } from "@/lib/utils";
 
 const ITEMS_PER_PAGE = 7;

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import {
   getMarkdownData,
   getMarkdownContent,
-} from "@/lib/getMarkdownData";
+} from "@/lib/blog/load-posts";
 import { BlogHero } from "@/components/blog/blog-hero";
 import { BlogDetail } from "@/components/blog/blog-detail";
 

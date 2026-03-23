@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getMarkdownData } from "@/lib/getMarkdownData";
+import { getMarkdownData } from "@/lib/blog/load-posts";
 import { BlogHero } from "@/components/blog/blog-hero";
 import { BlogGrid } from "@/components/blog/blog-grid";
 

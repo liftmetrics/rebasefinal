@@ -4,11 +4,11 @@ import rehypeSlug from "rehype-slug";
 import { Reveal } from "@/components/ui/reveal";
 import { TableOfContents } from "./table-of-contents";
 import { BlogRelated } from "./blog-related";
-import type { BlogPost } from "@/lib/getMarkdownData";
-import type { GrayMatterFile } from "gray-matter";
+import matter from "gray-matter";
+import type { BlogPost } from "@/lib/blog/types";
 
 interface BlogDetailProps {
-  blog: GrayMatterFile<string>;
+  blog: matter.GrayMatterFile<string>;
   relatedPosts: BlogPost[];
 }
 
