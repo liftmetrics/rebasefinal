@@ -2,23 +2,20 @@
 
 Next.js app in **`frontend/`**.
 
-## Deploy on Vercel
+## Deploy on Vercel (default Next.js)
 
-**Deep dive / troubleshooting:** [`docs/VERCEL-QA.md`](docs/VERCEL-QA.md)
+There is **no** `vercel.json` in this repo. Vercel uses **framework defaults** when the project root is the app.
 
-### Quick setup
+1. **Settings → General → Root Directory:** **`frontend`**
+2. **Settings → Build & Development (Framework):**
+   - **Install Command** — Override **OFF** (default → `npm install` in `frontend/`)
+   - **Build Command** — Override **OFF** (default → `npm run build` in `frontend/`)
+   - **Framework Preset:** Next.js (auto)
 
-1. **Root Directory:** **`frontend`** (recommended) or leave **empty** (repo root).
-2. **Framework → Install Command & Build Command:** turn **Override OFF** so **`vercel.json`** is used:
-   - Root Directory **`frontend`** → reads **`frontend/vercel.json`** → runs **`sh ../scripts/vercel-install.sh`** / **`vercel-build.sh`**.
-   - Root Directory **empty** → reads root **`vercel.json`** → runs **`sh scripts/vercel-install.sh`** / **`vercel-build.sh`**.
+Do **not** set `npm install --prefix frontend` or `npm run build --prefix frontend` when Root Directory is already **`frontend`** — that creates `frontend/frontend/…` and fails.
 
-Those shell scripts call **`npm install --prefix <absolute-path-to/frontend>`**, so they work whether Vercel’s cwd is the repo root or `frontend/` — they **never** produce `frontend/frontend/`.
+Local dev from monorepo root still uses root **`package.json`** scripts (`npm run dev --prefix frontend`, etc.).
 
-### If you still see `npm install --prefix frontend` in the log
+**Troubleshooting:** [`docs/VERCEL-QA.md`](docs/VERCEL-QA.md)
 
-That string is almost certainly still set under **Framework Settings** with **Override ON**. It overrides `vercel.json`. **Turn Override off** or paste the commands from the table in **`docs/VERCEL-QA.md`** section **B**.
-
-Local monorepo scripts (`npm run build --prefix frontend` from repo root) are unchanged in root **`package.json`**.
-
-Supabase env vars: Vercel → Environment Variables; see **`frontend/lib/supabaseClient.ts`**.
+Supabase env vars: Vercel → Environment Variables → see **`frontend/lib/supabaseClient.ts`**.

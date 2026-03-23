@@ -2,7 +2,7 @@
   "name": "rebase-v1",
   "version": "1.0.0",
   "private": true,
-  "description": "Monorepo root. Next.js in ./frontend. Vercel: scripts/vercel-install.sh + vercel-build.sh (absolute --prefix); see docs/VERCEL-QA.md.",
+  "description": "Monorepo root. Next.js in ./frontend. Vercel: set Root Directory to frontend; default npm install / npm run build (no vercel.json). See docs/VERCEL-QA.md.",
   "scripts": {
     "dev": "npm run dev --prefix frontend",
     "build": "npm run build --prefix frontend",
