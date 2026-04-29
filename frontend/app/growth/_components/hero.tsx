@@ -1,15 +1,15 @@
 import { Button } from "@/components/ui/button";
-import { HeroAccentHaze } from "@/components/ui/hero-accent-haze";
+import { HomeHeroAtmosphere } from "@/components/home/home-hero-atmosphere";
 import { Reveal } from "@/components/ui/reveal";
 
 export function GrowthHero() {
   return (
     <section
       aria-label="Growth — Introduction"
-      className="theme-dark relative overflow-hidden pt-40 pb-24 md:pt-52 md:pb-36"
+      className="home-hero-section theme-dark relative overflow-hidden bg-dark pt-40 pb-24 md:pt-52 md:pb-36"
     >
-      <HeroAccentHaze />
-      <div className="relative z-10 mx-auto max-w-[1120px] px-6 lg:px-8">
+      <HomeHeroAtmosphere variant="growth" />
+      <div className="home-hero-foreground relative z-10 mx-auto max-w-[1120px] px-6 lg:px-8">
         <Reveal>
           <div className="inline-flex items-center gap-2 rounded-full border border-edge px-4 py-1.5 mb-8">
             <span className="block w-1.5 h-1.5 rounded-full bg-accent" />
@@ -26,9 +26,9 @@ export function GrowthHero() {
         </Reveal>
 
         <Reveal delay={100}>
-          <p className="mt-7 text-[19px] md:text-[22px] leading-[1.5] text-text-secondary max-w-[580px]">
+          <p className="mt-7 text-[19px] md:text-[22px] leading-[1.5] text-text-secondary max-w-[540px]">
             Discovery, conversion, and performance systems that improve
-            every month — not just the month you launch.
+            every month — not just at launch.
           </p>
         </Reveal>
 
@@ -38,16 +38,9 @@ export function GrowthHero() {
               Start Growing
             </Button>
             <Button variant="secondary" size="lg" href="#pillars">
-              See How It Works
+              How It Works
             </Button>
           </div>
-        </Reveal>
-
-        <Reveal delay={220}>
-          <p className="mt-20 text-[15px] leading-[1.6] text-text-tertiary max-w-[480px] border-l border-edge pl-4">
-            Reduce ad dependency. Improve organic discovery. Build a growth
-            engine that gets stronger every quarter.
-          </p>
         </Reveal>
       </div>
     </section>

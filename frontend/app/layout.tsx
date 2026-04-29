@@ -7,7 +7,6 @@ import { Footer } from "@/components/site/footer";
 import { GridOverlay } from "@/components/ui/grid-overlay";
 import { SmoothScrollProvider } from "@/components/ui/smooth-scroll";
 import { CustomCursor } from "@/components/ui/cursor";
-import { ThemeProvider } from "@/components/ui/theme-provider";
 import { SITE_GATE_HEADER } from "@/lib/site-access";
 
 const geistSans = Geist({
@@ -33,16 +32,6 @@ export const metadata: Metadata = {
   },
 };
 
-const themeScript = `
-(function(){
-  try {
-    var t = localStorage.getItem('rb-theme');
-    if (t === 'light') document.documentElement.classList.add('light');
-    else document.documentElement.classList.remove('light');
-  } catch(e) {}
-})();
-`;
-
 export default async function RootLayout({
   children,
 }: Readonly<{
@@ -57,12 +46,8 @@ export default async function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       suppressHydrationWarning
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
       <body className="theme-dark min-h-screen flex flex-col bg-dark">
-        <ThemeProvider>
-          <SmoothScrollProvider>
+        <SmoothScrollProvider>
             {sitePasswordGate ? (
               children
             ) : (
@@ -79,8 +64,7 @@ export default async function RootLayout({
                 <CustomCursor />
               </>
             )}
-          </SmoothScrollProvider>
-        </ThemeProvider>
+        </SmoothScrollProvider>
       </body>
     </html>
   );

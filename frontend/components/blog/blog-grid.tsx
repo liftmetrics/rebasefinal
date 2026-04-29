@@ -84,7 +84,7 @@ export function BlogGrid({ blogs, basePath = "/blog" }: BlogGridProps) {
                   href={`${basePath}/${blog.slug}`}
                   className="blog-card-meta inline-flex items-center text-sm font-medium text-text-secondary"
                 >
-                  3 minute read
+                  {blog.readingTime} min read
                   <ArrowIcon />
                 </Link>
               </div>
@@ -114,7 +114,7 @@ export function BlogGrid({ blogs, basePath = "/blog" }: BlogGridProps) {
                     href={`${basePath}/${blog.slug}`}
                     className="blog-card-meta inline-flex items-center text-sm font-medium text-text-secondary"
                   >
-                    3 minute read
+                    {blog.readingTime} min read
                     <ArrowIcon />
                   </Link>
                 </div>

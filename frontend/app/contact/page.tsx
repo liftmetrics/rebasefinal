@@ -6,7 +6,7 @@ import { ContactInfo } from "./_components/info";
 export const metadata: Metadata = {
   title: "Contact | Rebase",
   description:
-    "Get in touch. Start a project, ask a question, or book a discovery call.",
+    "Get in touch. Start a project, ask a question, or book a demo.",
 };
 
 export default function ContactPage() {

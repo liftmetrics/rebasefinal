@@ -52,8 +52,8 @@ export function Reveal({
       className={cn(className)}
       style={{
         opacity: visible ? 1 : 0,
-        transform: visible ? "translateY(0)" : "translateY(16px)",
-        transition: `opacity 400ms cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms, transform 400ms cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms`,
+        transform: visible ? "translateY(0)" : "translateY(12px)",
+        transition: `opacity 380ms cubic-bezier(0.25, 0.1, 0.25, 1) ${delay}ms, transform 380ms cubic-bezier(0.25, 0.1, 0.25, 1) ${delay}ms`,
       }}
     >
       {children}

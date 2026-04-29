@@ -14,13 +14,19 @@ export function CustomCursor() {
   useGSAP(() => {
     if (window.innerWidth < 1024) return;
 
-    // quickTo creates a cached setter — much cheaper than gsap.to on every event
     moveX.current = gsap.quickTo(".pointer", "x", { duration: 0.3, ease: "power2.out" });
     moveY.current = gsap.quickTo(".pointer", "y", { duration: 0.3, ease: "power2.out" });
+
+    let appeared = false;
 
     const onMove = (e: MouseEvent) => {
       moveX.current?.(e.clientX - HALF);
       moveY.current?.(e.clientY - HALF);
+      /* Snap to correct position first, then fade in — no corner flash */
+      if (!appeared) {
+        appeared = true;
+        gsap.to(".pointer", { opacity: 1, duration: 0.22, ease: "power2.out" });
+      }
     };
 
     window.addEventListener("mousemove", onMove, { passive: true });

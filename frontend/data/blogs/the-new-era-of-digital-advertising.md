@@ -6,7 +6,7 @@ description: 'Explore how consumer expectations, technologies, and platforms are
 date: 'february 05, 2024'
 ---
 
-### Get to Know the Project – Overview & Highlights
+## Overview and Key Highlights
 
 Digital advertising is changing rapidly, driven by technological advancements and shifting consumer preferences. This project dives into the forces reshaping the advertising landscape and how businesses can adapt to stay competitive.
 
@@ -17,7 +17,7 @@ Key highlights include:
 - The growth of **social commerce**, where ads lead directly to in-platform purchases.
 - Increasing reliance on **influencer partnerships** to build brand trust.
 
-### Building Strategies for the Future
+## Building Strategies for the Future
 
 As the landscape shifts, advertisers need to rethink their strategies. Key steps include:
 
@@ -27,7 +27,7 @@ As the landscape shifts, advertisers need to rethink their strategies. Key steps
 
 ![Blog-details images](/images/services/services-details-img.png)
 
-### Overcoming Obstacles
+## Overcoming Obstacles
 
 The rapidly changing landscape poses challenges, such as:
 

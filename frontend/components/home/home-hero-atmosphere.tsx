@@ -1,237 +1,66 @@
 "use client";
 
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { useRef } from "react";
+import { CausticAtmosphere, type LatticeConfig } from "./caustic-atmosphere";
 
-/** Primary follow — restrained so the haze never feels twitchy */
-const POINTER_MAX_X = 6.25;
-const POINTER_MAX_Y = 4.35;
-/** Inner layer moves slightly opposite cursor for dimensional depth */
-const POINTER_COUNTER = 0.47;
-/** Slightly snappier than before; still slow vs UI micro-interactions */
-const QUICK_DURATION = 1.58;
-const QUICK_COUNTER_DURATION = 1.78;
-const QUICK_EASE = "power3.out";
+// Growth — open, expansive, warm-dominant
+const GROWTH_CONFIG: LatticeConfig = {
+  cell:       220,
+  lineColor:  "155, 142, 120",
+  nodeColor:  "200, 185, 155",
+  lineAlpha:  0.042,
+  nodeAlpha:  0.061,
+  nodeRadius: 1.32,
+  lineWidth:  0.5,
+  warm:       [195, 165, 108],
+  cool:       [68,  72,  140],
+  pale:       [225, 215, 198],
+  drift:      { p1: 2.0, p2: 4.5, p3: 7.2 },
+  warmAlpha:  0.091,
+  coolAlpha:  0.058,
+};
 
-/**
- * Homepage hero: layered CSS haze + GSAP drift, indigo hue motion, soft opacity
- * breathe, and dual-layer gsap.quickTo parallax (follow + subtle counter-shift).
- * Tuned for visible-but-quiet atmosphere: slow sine eases, low-amplitude motion.
- */
-export function HomeHeroAtmosphere() {
-  const rootRef = useRef<HTMLDivElement>(null);
-  const parallaxRef = useRef<HTMLDivElement>(null);
-  const parallaxInnerRef = useRef<HTMLDivElement>(null);
-  const blobARef = useRef<HTMLDivElement>(null);
-  const blobBRef = useRef<HTMLDivElement>(null);
-  const blobCRef = useRef<HTMLDivElement>(null);
+// About — balanced, refined
+const ABOUT_CONFIG: LatticeConfig = {
+  cell:       190,
+  lineColor:  "135, 128, 148",
+  nodeColor:  "188, 178, 162",
+  lineAlpha:  0.044,
+  nodeAlpha:  0.064,
+  nodeRadius: 1.21,
+  lineWidth:  0.5,
+  warm:       [180, 155, 110],
+  cool:       [78,  75,  155],
+  pale:       [218, 210, 195],
+  drift:      { p1: 4.8, p2: 1.2, p3: 9.0 },
+  warmAlpha:  0.080,
+  coolAlpha:  0.069,
+};
 
-  useGSAP(
-    () => {
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-      if (reduced.matches) return;
+// Contact — intimate, warm, quiet
+const CONTACT_CONFIG: LatticeConfig = {
+  cell:       180,
+  lineColor:  "148, 138, 128",
+  nodeColor:  "192, 175, 150",
+  lineAlpha:  0.039,
+  nodeAlpha:  0.055,
+  nodeRadius: 1.1,
+  lineWidth:  0.5,
+  warm:       [190, 160, 112],
+  cool:       [75,  70,  145],
+  pale:       [215, 208, 192],
+  drift:      { p1: 8.0, p2: 3.4, p3: 0.6 },
+  warmAlpha:  0.083,
+  coolAlpha:  0.053,
+};
 
-      const root = rootRef.current;
-      const parallax = parallaxRef.current;
-      const inner = parallaxInnerRef.current;
-      const a = blobARef.current;
-      const b = blobBRef.current;
-      const c = blobCRef.current;
-      if (!root || !parallax || !inner || !a || !b || !c) return;
+type PageVariant = "growth" | "about" | "contact";
 
-      const section = root.closest("section");
-      if (!section) return;
+const CONFIGS: Record<PageVariant, LatticeConfig> = {
+  growth:  GROWTH_CONFIG,
+  about:   ABOUT_CONFIG,
+  contact: CONTACT_CONFIG,
+};
 
-      gsap.set([a, b, c], {
-        transformOrigin: "50% 50%",
-        force3D: true,
-      });
-      gsap.set([parallax, inner], { x: 0, y: 0, force3D: true });
-      [a, b, c].forEach((el) => {
-        el.style.setProperty("--haze-hue", "0deg");
-      });
-
-      let moveHandler: ((e: MouseEvent) => void) | undefined;
-
-      const ctx = gsap.context(() => {
-        /* Ambient drift + scale */
-        gsap.to(a, {
-          x: 45,
-          y: -35,
-          duration: 52,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-        });
-        gsap.to(a, {
-          scale: 1.088,
-          duration: 41,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-        });
-
-        gsap.to(b, {
-          x: -41,
-          y: 33,
-          rotation: 6.35,
-          duration: 58,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-        });
-        gsap.to(b, {
-          scale: 0.934,
-          duration: 35,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-        });
-
-        gsap.to(c, {
-          x: 31,
-          y: 43,
-          duration: 44,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-        });
-        gsap.to(c, {
-          scale: 1.066,
-          duration: 29,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-        });
-
-        /* Very slight indigo motion — hue shifts stay in low single digits */
-        gsap.fromTo(
-          a,
-          { "--haze-hue": "0deg" },
-          {
-            "--haze-hue": "14deg",
-            duration: 48,
-            repeat: -1,
-            yoyo: true,
-            ease: "sine.inOut",
-          }
-        );
-        gsap.fromTo(
-          b,
-          { "--haze-hue": "-2deg" },
-          {
-            "--haze-hue": "10deg",
-            duration: 56,
-            repeat: -1,
-            yoyo: true,
-            ease: "sine.inOut",
-          }
-        );
-        gsap.fromTo(
-          c,
-          { "--haze-hue": "1deg" },
-          {
-            "--haze-hue": "-9deg",
-            duration: 42,
-            repeat: -1,
-            yoyo: true,
-            ease: "sine.inOut",
-          }
-        );
-
-        /* Soft collective “breath” — atmospheric, not flashy */
-        gsap.fromTo(
-          inner,
-          { opacity: 0.91 },
-          {
-            opacity: 1,
-            duration: 24,
-            repeat: -1,
-            yoyo: true,
-            ease: "sine.inOut",
-          }
-        );
-
-        const quickParallaxX = gsap.quickTo(parallax, "x", {
-          duration: QUICK_DURATION,
-          ease: QUICK_EASE,
-        });
-        const quickParallaxY = gsap.quickTo(parallax, "y", {
-          duration: QUICK_DURATION,
-          ease: QUICK_EASE,
-        });
-        const quickCounterX = gsap.quickTo(inner, "x", {
-          duration: QUICK_COUNTER_DURATION,
-          ease: QUICK_EASE,
-        });
-        const quickCounterY = gsap.quickTo(inner, "y", {
-          duration: QUICK_COUNTER_DURATION,
-          ease: QUICK_EASE,
-        });
-
-        moveHandler = (e: MouseEvent) => {
-          const rect = section.getBoundingClientRect();
-          const inside =
-            e.clientX >= rect.left &&
-            e.clientX <= rect.right &&
-            e.clientY >= rect.top &&
-            e.clientY <= rect.bottom;
-
-          if (!inside) {
-            quickParallaxX(0);
-            quickParallaxY(0);
-            quickCounterX(0);
-            quickCounterY(0);
-            return;
-          }
-
-          const cx = rect.left + rect.width / 2;
-          const cy = rect.top + rect.height / 2;
-          const nx = Math.max(-1, Math.min(1, (e.clientX - cx) / (rect.width / 2)));
-          const ny = Math.max(-1, Math.min(1, (e.clientY - cy) / (rect.height / 2)));
-
-          const px = nx * POINTER_MAX_X;
-          const py = ny * POINTER_MAX_Y;
-          quickParallaxX(px);
-          quickParallaxY(py);
-          /* Subtle counter-shift — opposite sign, scaled (dimensional, still soft) */
-          quickCounterX(-px * POINTER_COUNTER);
-          quickCounterY(-py * POINTER_COUNTER);
-        };
-
-        window.addEventListener("mousemove", moveHandler, { passive: true });
-      }, rootRef);
-
-      return () => {
-        if (moveHandler) {
-          window.removeEventListener("mousemove", moveHandler);
-        }
-        ctx.revert();
-      };
-    },
-    { scope: rootRef }
-  );
-
-  return (
-    <div ref={rootRef} className="home-hero-atmosphere" aria-hidden="true">
-      <div className="home-hero-atmosphere__grid" />
-      <div ref={parallaxRef} className="home-hero-atmosphere__parallax">
-        <div ref={parallaxInnerRef} className="home-hero-atmosphere__parallax-inner">
-          <div
-            ref={blobARef}
-            className="home-hero-atmosphere__blob home-hero-atmosphere__blob--a"
-          />
-          <div
-            ref={blobBRef}
-            className="home-hero-atmosphere__blob home-hero-atmosphere__blob--b"
-          />
-          <div
-            ref={blobCRef}
-            className="home-hero-atmosphere__blob home-hero-atmosphere__blob--c"
-          />
-        </div>
-      </div>
-    </div>
-  );
+export function HomeHeroAtmosphere({ variant = "about" }: { variant?: PageVariant }) {
+  return <CausticAtmosphere config={CONFIGS[variant]} className="hero-caustic" />;
 }

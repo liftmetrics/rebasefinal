@@ -43,16 +43,15 @@ export function BuildStack() {
         </Reveal>
         <Reveal delay={100}>
           <p className="mt-5 text-[18px] md:text-[20px] leading-[1.55] text-text-secondary max-w-[520px]">
-            We choose the best tool for the job — not the trendiest. Every
-            decision is grounded in performance, maintainability, and long-term
-            value.
+            Every decision is grounded in performance, maintainability,
+            and long-term value.
           </p>
         </Reveal>
 
         <div className="mt-16 md:mt-20 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
           {STACK_GROUPS.map((group, i) => (
             <Reveal key={group.label} delay={120 + i * 50}>
-              <div className="rounded-2xl border border-edge bg-surface p-5 md:p-6">
+              <div className="rounded-2xl border border-edge-resolved bg-surface-resolved p-5 md:p-6">
                 <p className="text-[12px] font-mono font-medium tracking-[0.08em] uppercase text-accent mb-4">
                   {group.label}
                 </p>

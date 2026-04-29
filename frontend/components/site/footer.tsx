@@ -2,45 +2,38 @@
 
 import Link from "next/link";
 
-/*
- * Footer is theme-locked dark — identical appearance in both dark and light mode.
- * Uses data-theme="locked-dark" + explicit background so it never inverts.
- */
-
 const FOOTER_COLS = [
   {
     title: "Services",
     links: [
-      { label: "Build",    href: "/build" },
-      { label: "Growth",   href: "/growth" },
-      { label: "Advisory", href: "/advisory" },
+      { label: "Build",  href: "/build" },
+      { label: "Growth", href: "/growth" },
     ],
   },
   {
     title: "Company",
     links: [
-      { label: "About",   href: "/about" },
-      { label: "Blog",    href: "/blog" },
-      { label: "Contact", href: "/contact" },
+      { label: "About",              href: "/about" },
+      { label: "Results",            href: "/case-studies" },
+      { label: "AI Growth Insights", href: "/blog" },
+      { label: "Contact",            href: "/contact" },
     ],
   },
   {
     title: "Legal",
     links: [
-      { label: "Privacy Policy", href: "/privacy" },
-      { label: "Terms",          href: "/terms" },
+      { label: "Privacy", href: "/privacy" },
+      { label: "Terms",   href: "/terms" },
     ],
   },
 ];
 
-/* Fixed dark palette — same constants as Results/TryForYourself */
 const C = {
   bg:        "#0A0A0A",
-  border:    "rgba(255,255,255,0.09)",
-  primary:   "rgba(255,255,255,0.96)",
-  secondary: "rgba(255,255,255,0.60)",
-  tertiary:  "rgba(255,255,255,0.36)",
-  accent:    "#5B5BD6",
+  border:    "rgba(255,255,255,0.08)",
+  primary:   "rgba(255,255,255,0.92)",
+  secondary: "rgba(255,255,255,0.52)",
+  tertiary:  "rgba(255,255,255,0.30)",
 } as const;
 
 export function Footer() {
@@ -48,43 +41,48 @@ export function Footer() {
     <footer
       role="contentinfo"
       data-theme="locked-dark"
-      className="relative z-10"
-      style={{
-        backgroundColor: C.bg,
-        borderTop: `1px solid ${C.border}`,
-      }}
+      className="footer-glass relative z-10 overflow-hidden"
+      style={{ backgroundColor: C.bg }}
     >
-      <div className="mx-auto max-w-[1200px] px-6 lg:px-8 py-16 md:py-20">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-8">
+      {/* ── Giant wordmark — positioned behind all content ── */}
+      <div className="footer-wordmark" aria-hidden="true">
+        Rebase
+      </div>
 
-          {/* Brand column */}
-          <div className="col-span-2 md:col-span-1">
+      {/* ── Footer content — sits on top of the wordmark ── */}
+      <div className="relative z-10 mx-auto max-w-[1200px] px-6 lg:px-8 pt-20 pb-16 md:pt-24 md:pb-20">
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-10 md:gap-8">
+
+          {/* Brand + tagline */}
+          <div className="col-span-2 md:col-span-5">
             <Link
               href="/"
-              className="inline-flex items-center gap-2.5 rounded"
+              className="inline-flex items-center rounded"
               aria-label="Rebase — home"
               style={{ color: C.primary }}
             >
-              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M10 2L18 18H2L10 2Z" fill="currentColor" />
-              </svg>
               <span className="text-[14px] font-bold tracking-[0.04em]" style={{ color: C.primary }}>
                 REBASE
               </span>
             </Link>
             <p
-              className="mt-4 text-[14px] leading-[1.6] max-w-[240px]"
+              className="mt-5 text-[15px] leading-[1.65] max-w-[280px]"
               style={{ color: C.secondary }}
             >
-              Growth infrastructure for AI-era companies.
+              Growth infrastructure for
+              <br />AI-era companies.
             </p>
           </div>
 
           {/* Link columns */}
           {FOOTER_COLS.map((col) => (
-            <nav key={col.title} aria-label={col.title}>
+            <nav
+              key={col.title}
+              aria-label={col.title}
+              className="md:col-span-2"
+            >
               <p
-                className="text-[12px] font-semibold tracking-[0.08em] uppercase mb-4"
+                className="text-[12px] font-medium tracking-[0.08em] uppercase mb-5"
                 style={{ color: C.secondary }}
               >
                 {col.title}
@@ -106,12 +104,18 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Bottom bar */}
-      <div style={{ borderTop: `1px solid ${C.border}` }}>
-        <div className="mx-auto max-w-[1200px] px-6 lg:px-8 py-5">
+      {/* ── Bottom bar ── */}
+      <div className="relative z-10" style={{ borderTop: `1px solid ${C.border}` }}>
+        <div className="mx-auto max-w-[1200px] px-6 lg:px-8 py-5 flex items-center justify-between">
           <p className="text-[13px]" style={{ color: C.tertiary }}>
-            &copy; {new Date().getFullYear()} Rebase. All rights reserved.
+            &copy; {new Date().getFullYear()} Rebase
           </p>
+          <a
+            href="mailto:hello@rebase.co"
+            className="footer-link text-[13px]"
+          >
+            hello@rebase.co
+          </a>
         </div>
       </div>
     </footer>

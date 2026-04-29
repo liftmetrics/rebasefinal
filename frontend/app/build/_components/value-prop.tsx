@@ -11,7 +11,7 @@ export function BuildValueProp() {
   return (
     <section
       aria-label="Why Build with Rebase"
-      className="theme-dark border-y border-edge py-24 md:py-32"
+      className="theme-dark border-y border-edge-resolved py-24 md:py-32"
     >
       <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
         <div className="grid md:grid-cols-2 gap-16 md:gap-20 items-start">
@@ -29,8 +29,7 @@ export function BuildValueProp() {
             <Reveal delay={120}>
               <p className="mt-5 text-[18px] md:text-[20px] leading-[1.55] text-text-secondary max-w-[520px]">
                 Search engines and AI assistants prioritize fast, well-structured
-                sites. Visitors convert more on experiences that feel instant and
-                intentional. We build for both.
+                sites. Visitors convert on experiences that feel instant.
               </p>
             </Reveal>
           </div>
@@ -38,7 +37,7 @@ export function BuildValueProp() {
           <div className="grid grid-cols-2 gap-4">
             {METRICS.map((m, i) => (
               <Reveal key={m.label} delay={80 + i * 60}>
-                <div className="rounded-2xl border border-edge bg-surface p-6 md:p-7">
+                <div className="rounded-2xl border border-edge-resolved bg-surface-resolved p-6 md:p-7">
                   <p className="text-[40px] md:text-[48px] font-bold tracking-tight leading-none text-text-primary">
                     {m.value}
                   </p>

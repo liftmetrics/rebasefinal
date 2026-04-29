@@ -8,7 +8,7 @@ const CAPABILITIES = [
     number: "01",
     title: "Website Architecture",
     description:
-      "Custom-built sites on Next.js or modern frameworks — structured for performance, SEO, and AI discoverability from day one.",
+      "Custom-built on Next.js — structured for performance, SEO, and AI discoverability from day one.",
     details: [
       "Server-side rendering & static generation",
       "Semantic HTML and structured data",
@@ -19,7 +19,7 @@ const CAPABILITIES = [
     number: "02",
     title: "Performance Engineering",
     description:
-      "Sub-second load times, optimized Core Web Vitals, and infrastructure tuned for how search engines and AI systems crawl and rank.",
+      "Sub-second load times, optimized Core Web Vitals, and infrastructure tuned for search engines and AI systems.",
     details: [
       "Core Web Vitals optimization",
       "Image and asset pipeline",
@@ -30,7 +30,7 @@ const CAPABILITIES = [
     number: "03",
     title: "Systems & Tooling",
     description:
-      "CMS integrations, internal dashboards, and supporting applications that streamline operations and reduce manual overhead.",
+      "CMS integrations, dashboards, and automation that streamline operations and reduce manual overhead.",
     details: [
       "Headless CMS integration",
       "API and data layer architecture",
@@ -41,7 +41,7 @@ const CAPABILITIES = [
     number: "04",
     title: "AI & Search Readiness",
     description:
-      "Structured content, schema markup, and answer-optimized architecture so your site surfaces in AI and traditional search results.",
+      "Schema markup and answer-optimized architecture so your site surfaces in AI and traditional search.",
     details: [
       "Schema.org and JSON-LD markup",
       "AEO and GEO optimization",
@@ -82,7 +82,7 @@ export function BuildCapabilities() {
                 <Reveal key={cap.title} delay={80 + i * 60}>
                   <div
                     className={cn(
-                      "rounded-2xl border border-edge bg-surface p-6 md:p-7 h-full flex flex-col",
+                      "rounded-2xl border border-edge-resolved bg-surface-resolved p-6 md:p-7 h-full flex flex-col",
                       "hover:border-[rgba(91,91,214,0.28)]",
                       "hover:shadow-[0_8px_40px_rgba(91,91,214,0.06)]"
                     )}
@@ -99,7 +99,7 @@ export function BuildCapabilities() {
                     <p className="text-[14px] leading-[1.6] text-text-secondary mb-5 flex-1">
                       {cap.description}
                     </p>
-                    <ul className="space-y-2 pt-4 border-t border-edge">
+                    <ul className="space-y-2 pt-4 border-t border-edge-resolved">
                       {cap.details.map((d) => (
                         <li key={d} className="flex gap-2 items-start">
                           <span

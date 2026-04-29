@@ -124,10 +124,10 @@ export function ContactInfo() {
       <Reveal delay={240}>
         <div className="rounded-2xl border border-edge bg-surface p-6">
           <p className="text-[15px] font-medium text-text-primary mb-2">
-            Prefer a call?
+            Prefer a demo?
           </p>
           <p className="text-[14px] leading-[1.6] text-text-secondary mb-4">
-            Skip the form. Book a 15-minute discovery call and we&apos;ll
+            Skip the form. Book a 15-minute demo and we&apos;ll
             discuss your project live.
           </p>
           <a
@@ -135,7 +135,7 @@ export function ContactInfo() {
             className="inline-flex items-center gap-2 text-[14px] font-medium text-accent hover:text-accent-2"
             style={{ transition: `color 300ms ${EASE}` }}
           >
-            Book a discovery call
+            Book a demo
             <svg
               width="14"
               height="14"

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 
 export function AboutCTA() {
@@ -8,6 +8,7 @@ export function AboutCTA() {
       data-theme="locked-dark"
       className="py-24 md:py-32"
       style={{
+        backgroundColor: "#0A0A0A",
         backgroundImage:
           "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)",
         backgroundSize: "40px 40px",
@@ -22,19 +23,19 @@ export function AboutCTA() {
         </Reveal>
         <Reveal delay={60}>
           <p className="mt-5 text-[17px] md:text-[19px] leading-[1.55] text-text-secondary max-w-[480px] mx-auto">
-            Start with a 10-minute discovery call. We&apos;ll diagnose the
-            biggest opportunities and show you what a better system looks like.
+            Start with a quick demo. We&apos;ll show you what
+            a better system looks like.
           </p>
         </Reveal>
 
         <Reveal delay={120}>
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/contact" className="c-btn c-btn--primary">
-              Book a Call
-            </Link>
-            <Link href="/build" className="c-btn c-btn--ghost">
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            <Button variant="primary" size="lg" href="/contact">
+              Book a demo
+            </Button>
+            <Button variant="secondary" size="lg" href="/build">
               See What We Build
-            </Link>
+            </Button>
           </div>
         </Reveal>
       </div>

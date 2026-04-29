@@ -1,18 +1,18 @@
 import { Button } from "@/components/ui/button";
-import { HomeHeroAtmosphere } from "@/components/home/home-hero-atmosphere";
+import { HomepageHeroAtmosphere } from "@/components/home/homepage-hero-atmosphere";
 import { Reveal } from "@/components/ui/reveal";
 
 export function Hero() {
   return (
     <section
       aria-label="Introduction"
-      className="home-hero-section theme-dark relative overflow-hidden bg-dark pt-40 pb-24 md:pt-52 md:pb-36"
+      className="home-hero-section hp-glass theme-dark relative overflow-hidden bg-dark pt-32 pb-20 sm:pt-36 md:pt-52 md:pb-36"
     >
-      <HomeHeroAtmosphere />
+      <HomepageHeroAtmosphere />
       <div className="home-hero-foreground relative z-10 mx-auto max-w-[1120px] px-6 lg:px-8">
 
         <Reveal>
-          <div className="inline-flex items-center gap-2 rounded-full border border-edge px-4 py-1.5 mb-8">
+          <div className="mb-8 inline-flex min-h-11 items-center gap-2 rounded-full border border-edge bg-[rgba(255,255,255,0.035)] px-4 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] backdrop-blur-[14px]">
             <span className="block w-1.5 h-1.5 rounded-full bg-accent" />
             <span className="text-[13px] font-medium text-text-secondary">
               Growth Systems Operator
@@ -21,34 +21,27 @@ export function Hero() {
         </Reveal>
 
         <Reveal delay={40}>
-          <h1 className="text-[44px] md:text-[72px] lg:text-[82px] font-bold leading-[1.04] md:leading-[0.96] tracking-tight text-text-primary max-w-[860px]">
+          <h1 className="max-w-[900px] text-[clamp(2.75rem,14vw,4.4rem)] font-bold leading-[1.02] tracking-tight text-text-primary md:text-[72px] md:leading-[0.96] lg:text-[82px]">
             AI-native performance that scales revenue.
           </h1>
         </Reveal>
 
         <Reveal delay={100}>
-          <p className="mt-7 text-[19px] md:text-[22px] leading-[1.5] text-text-secondary max-w-[560px]">
+          <p className="mt-6 max-w-[580px] text-[18px] leading-[1.6] text-text-secondary md:mt-7 md:text-[22px] md:leading-[1.5]">
             Win AI search. Own more mindshare. Build a faster, stronger
             foundation for growth.
           </p>
         </Reveal>
 
         <Reveal delay={160}>
-          <div className="mt-10 flex flex-wrap items-center gap-3">
-            <Button variant="primary" size="lg" href="#contact">
-              Book Call
+          <div className="mt-9 flex flex-col items-stretch gap-3 sm:mt-10 sm:flex-row sm:items-center">
+            <Button variant="primary" size="lg" href="/contact" className="w-full sm:w-auto">
+              Book a demo
             </Button>
-            <Button variant="secondary" size="lg" href="#demo">
-              Build Demo Site
+            <Button variant="secondary" size="lg" href="/build" className="w-full sm:w-auto">
+              See Our Work
             </Button>
           </div>
-        </Reveal>
-
-        <Reveal delay={220}>
-          <p className="mt-20 text-[15px] leading-[1.6] text-text-tertiary max-w-[480px] border-l border-edge pl-4">
-            Websites, systems, and growth infrastructure built for how modern
-            buyers find and choose.
-          </p>
         </Reveal>
 
       </div>

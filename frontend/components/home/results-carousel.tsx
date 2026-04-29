@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
 import { Reveal } from "@/components/ui/reveal";
 
 /*
@@ -18,6 +19,7 @@ const RESULTS = [
     project: "SQ5 Launch",
     stat: "92%",
     statLabel: "reduction in CPM",
+    image: "/images/case-studies-portfolio/audi-canada-feature.png",
     bullets: [
       "92% reduction in in-market CPM",
       "Content-led launch system increased efficiency without relying on search bidding wars",
@@ -31,6 +33,7 @@ const RESULTS = [
     project: "Lakeview Terrace",
     stat: "172",
     statLabel: "units sold in 4 months",
+    image: "/images/case-studies-portfolio/lakeview-terrace-feature.png",
     bullets: [
       "172 units sold in under 4 months",
       "Brand, website, and launch system built in under 30 days",
@@ -44,6 +47,7 @@ const RESULTS = [
     project: "Platform Growth System",
     stat: "40%",
     statLabel: "lower qualified CAC",
+    image: "/images/case-studies-portfolio/herox-feature.png",
     bullets: [
       "Qualified CAC reduced by 40%",
       "UX, onboarding, and messaging simplified for higher-quality participation",
@@ -57,10 +61,39 @@ const RESULTS = [
     project: "Global Rebrand Support",
     stat: "5X",
     statLabel: "global ROAS maintained",
+    image: "/images/case-studies-portfolio/oura-ring-feature.png",
     bullets: [
       "Maintained 5X global ROAS during rebrand",
       "Modular creative system enabled seamless global rollout",
       "Elevated brand strength supported major retail expansion",
+    ],
+  },
+  {
+    id: "rugby-canada",
+    tab: "RUGBY CANADA",
+    client: "Rugby Canada",
+    project: "Evolve App & Spirit of Rugby",
+    stat: "35",
+    statLabel: "training modules in-app",
+    image: "/images/case-studies-portfolio/rugby-canada-feature.png",
+    bullets: [
+      "Developed 35 training modules in-app for the Evolve Fitness App launch on a tight athlete-season timeline",
+      "Dual-stream production: form-first app tutorials plus cinematic brand footage, including the national Spirit of Rugby film",
+      "Made National Team–level training accessible and instructional for mainstream fitness users",
+    ],
+  },
+  {
+    id: "therabody",
+    tab: "THERABODY",
+    client: "Therabody",
+    project: "PowerDot → Therabody",
+    stat: "12X",
+    statLabel: "ROAS on influencer-led system",
+    image: "/images/case-studies-portfolio/powerdot-feature.png",
+    bullets: [
+      "12X ROAS from a structured creative and community system—not one-off campaigns",
+      "UGC and niche depth (CrossFit, UFC) built trust before broad scale",
+      "Performance and positioning supported Therabody’s acquisition of PowerDot",
     ],
   },
 ];
@@ -78,17 +111,25 @@ const C = {
 } as const;
 
 const EASE = "cubic-bezier(0.25, 0.1, 0.25, 1)";
+const RESULT_INTERVAL_MS = 10_000;
 
 export function ResultsCarousel() {
   const [active, setActive] = useState(0);
   const result = RESULTS[active];
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setActive((current) => (current + 1) % RESULTS.length);
+    }, RESULT_INTERVAL_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [active]);
 
   return (
     <section
       aria-label="Our results"
       data-theme="locked-dark"
       style={{
-        backgroundColor: C.bg,
         borderTop:    `1px solid ${C.border}`,
         borderBottom: `1px solid ${C.border}`,
         paddingTop:    "6rem",
@@ -103,13 +144,13 @@ export function ResultsCarousel() {
             className="font-mono text-[13px] tracking-[0.10em] uppercase mb-4"
             style={{ color: C.tertiary }}
           >
-            OUR RESULTS
+            RESULTS
           </p>
           <h2
             className="text-[38px] md:text-[56px] font-semibold leading-[1.06] tracking-tight"
             style={{ color: C.primary }}
           >
-            Our Results
+            Proven outcomes.
           </h2>
         </Reveal>
 
@@ -118,13 +159,41 @@ export function ResultsCarousel() {
 
             {/* ── Stat card ── */}
             <div
-              className="rounded-2xl flex flex-col items-center justify-center p-10 md:p-14 min-h-[320px]"
+              className={`group/results-card results-card-media relative isolate flex min-h-[380px] overflow-hidden rounded-[1.75rem] p-10 md:min-h-[440px] md:p-16${result.id === "oura" ? " results-card-media--oura" : ""}`}
               style={{
                 backgroundColor: C.card,
                 border: `1px solid ${C.border}`,
-                transition: `all 500ms ${EASE}`,
+                transition: `transform 520ms ${EASE}, border-color 520ms ${EASE}, box-shadow 520ms ${EASE}`,
               }}
             >
+              <Image
+                key={`${result.image}-base`}
+                src={result.image}
+                alt=""
+                aria-hidden="true"
+                fill
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="results-card-image-base pointer-events-none absolute inset-0 z-0 scale-105 object-cover blur-[2px] grayscale saturate-[0.85]"
+              />
+              <Image
+                key={`${result.image}-color`}
+                src={result.image}
+                alt=""
+                aria-hidden="true"
+                fill
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="results-card-image-reveal pointer-events-none absolute inset-0 z-0 scale-105 object-cover blur-[0.8px] saturate-[1.12] group-hover/results-card:scale-[1.075]"
+              />
+              <div
+                className="pointer-events-none absolute inset-0 z-[1]"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(10,10,10,0.62) 0%, rgba(10,10,10,0.74) 42%, rgba(10,10,10,0.9) 100%), radial-gradient(ellipse 72% 58% at 50% 18%, rgba(255,255,255,0.08), transparent 70%), radial-gradient(ellipse 70% 70% at 86% 12%, rgba(91,91,214,0.12), transparent 62%)",
+                }}
+              />
+              <div className="pointer-events-none absolute inset-0 z-[2] rounded-[1.75rem] shadow-[inset_0_1px_0_rgba(255,255,255,0.1),inset_0_-1px_0_rgba(0,0,0,0.32)]" />
+
+              <div className="relative z-10 flex w-full flex-col items-center justify-center">
               <p
                 className="font-mono text-[12px] tracking-[0.14em] uppercase mb-6"
                 style={{ color: C.tertiary }}
@@ -136,7 +205,7 @@ export function ResultsCarousel() {
                 className="font-bold leading-none tracking-tight"
                 style={{
                   color: C.stat,
-                  fontSize: "clamp(72px, 10vw, 96px)",
+                  fontSize: "clamp(84px, 11vw, 116px)",
                   transition: `all 400ms ${EASE}`,
                 }}
               >
@@ -156,6 +225,7 @@ export function ResultsCarousel() {
               >
                 {result.project}
               </p>
+              </div>
             </div>
 
             {/* ── Content panel ── */}
@@ -211,42 +281,51 @@ export function ResultsCarousel() {
 
         {/* ── Tab bar ── */}
         <Reveal delay={140}>
-          <div
-            className="mt-10 flex flex-wrap gap-1.5 pt-5"
-            style={{ borderTop: `1px solid ${C.border}` }}
-            role="tablist"
-            aria-label="Case studies"
-          >
-            {RESULTS.map((r, i) => (
-              <button
-                key={r.id}
-                id={`tab-${r.id}`}
-                role="tab"
-                aria-selected={active === i}
-                aria-controls={`panel-${r.id}`}
-                onClick={() => setActive(i)}
-                className="text-[13px] font-medium tracking-[0.06em] px-5 py-2.5 rounded-full cursor-pointer"
-                style={{
-                  backgroundColor: active === i ? "#FFFFFF"                   : "transparent",
-                  color:            active === i ? "#0A0A0A"                   : C.tertiary,
-                  transition: `all 350ms ${EASE}`,
-                }}
-                onMouseEnter={(e) => {
-                  if (active !== i) {
-                    (e.currentTarget as HTMLButtonElement).style.color = C.secondary;
-                    (e.currentTarget as HTMLButtonElement).style.backgroundColor = "rgba(255,255,255,0.07)";
-                  }
-                }}
-                onMouseLeave={(e) => {
-                  if (active !== i) {
-                    (e.currentTarget as HTMLButtonElement).style.color = C.tertiary;
-                    (e.currentTarget as HTMLButtonElement).style.backgroundColor = "transparent";
-                  }
-                }}
-              >
-                {r.tab}
-              </button>
-            ))}
+          <div className="mt-10 pt-5" style={{ borderTop: `1px solid ${C.border}` }}>
+            <div
+              className="h-px overflow-hidden rounded-full"
+              aria-hidden="true"
+              style={{ backgroundColor: "rgba(255,255,255,0.08)" }}
+            >
+              <div key={result.id} className="results-timer-bar h-full origin-left" />
+            </div>
+
+            <div
+              className="mt-4 flex flex-wrap gap-1.5"
+              role="tablist"
+              aria-label="Case studies"
+            >
+              {RESULTS.map((r, i) => (
+                <button
+                  key={r.id}
+                  id={`tab-${r.id}`}
+                  role="tab"
+                  aria-selected={active === i}
+                  aria-controls={`panel-${r.id}`}
+                  onClick={() => setActive(i)}
+                  className="text-[13px] font-medium tracking-[0.06em] px-5 py-2.5 rounded-full cursor-pointer"
+                  style={{
+                    backgroundColor: active === i ? "#FFFFFF"                   : "transparent",
+                    color:            active === i ? "#0A0A0A"                   : C.tertiary,
+                    transition: `all 350ms ${EASE}`,
+                  }}
+                  onMouseEnter={(e) => {
+                    if (active !== i) {
+                      (e.currentTarget as HTMLButtonElement).style.color = C.secondary;
+                      (e.currentTarget as HTMLButtonElement).style.backgroundColor = "rgba(255,255,255,0.07)";
+                    }
+                  }}
+                  onMouseLeave={(e) => {
+                    if (active !== i) {
+                      (e.currentTarget as HTMLButtonElement).style.color = C.tertiary;
+                      (e.currentTarget as HTMLButtonElement).style.backgroundColor = "transparent";
+                    }
+                  }}
+                >
+                  {r.tab}
+                </button>
+              ))}
+            </div>
           </div>
         </Reveal>
 

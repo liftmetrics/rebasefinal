@@ -1,21 +1,38 @@
+import Link from "next/link";
 import { Reveal } from "@/components/ui/reveal";
 import { Marquee } from "@/components/ui/marquee";
 
-const COMPANIES = [
-  "AUDI CANADA",
-  "OURA",
-  "HEROX",
-  "HIGHSTREET",
-  "RUGBY CANADA",
-  "KAWASAKI",
-  "THERABODY",
+/** Optional slug → `/case-studies/[slug]` (featured Results clients + Therabody/PowerDot, Kawasaki → Covault). */
+const LOGO_CLIENTS: { label: string; slug?: string }[] = [
+  { label: "AUDI CANADA", slug: "audi-canada" },
+  { label: "OURA", slug: "oura-ring" },
+  { label: "HEROX", slug: "herox" },
+  { label: "HIGHSTREET", slug: "lakeview-terrace" },
+  { label: "RUGBY CANADA", slug: "rugby-canada" },
+  { label: "KAWASAKI", slug: "covault-technology" },
+  { label: "THERABODY", slug: "powerdot" },
 ];
 
-function LogoText({ name }: { name: string }) {
+const EASE = "cubic-bezier(0.25, 0.1, 0.25, 1)";
+
+function LogoName({ label, slug }: { label: string; slug?: string }) {
+  const className =
+    "text-[15px] md:text-[16px] font-medium tracking-[0.12em] whitespace-nowrap transition-colors duration-[480ms]";
+
+  if (slug) {
+    return (
+      <Link
+        href={`/case-studies/${slug}`}
+        className={`${className} text-text-secondary hover:text-accent focus-visible:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A] rounded-sm`}
+        style={{ transitionTimingFunction: EASE }}
+      >
+        {label}
+      </Link>
+    );
+  }
+
   return (
-    <span className="text-[15px] md:text-[16px] font-medium tracking-[0.12em] text-text-secondary select-none whitespace-nowrap">
-      {name}
-    </span>
+    <span className={`${className} text-text-secondary select-none`}>{label}</span>
   );
 }
 
@@ -39,10 +56,10 @@ export function LogoAuthority() {
       </div>
 
       <Reveal delay={120}>
-        <div aria-hidden="true">
-          <Marquee className="py-2">
-            {COMPANIES.map((name) => (
-              <LogoText key={name} name={name} />
+        <div className="py-2">
+          <Marquee>
+            {LOGO_CLIENTS.map(({ label, slug }) => (
+              <LogoName key={label} label={label} slug={slug} />
             ))}
           </Marquee>
         </div>

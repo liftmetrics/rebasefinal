@@ -1,48 +1,42 @@
 "use client";
 
 import { Reveal } from "@/components/ui/reveal";
-import { cn } from "@/lib/utils";
 
 const PROCESS_BLOCKS = [
   {
     number: "01",
     title: "Strategy",
     description:
-      "We learn your business and map the highest-impact opportunities across SEO and AI visibility.",
+      "We map the highest-impact opportunities across SEO, AI visibility, and conversion.",
     icon: "search",
-    gradient: "from-[#5B5BD6]/20 via-[#7B6FED]/12 to-transparent",
   },
   {
     number: "02",
     title: "Build",
     description:
-      "We define your voice, then build custom AI workflows with human oversight that scale quality.",
+      "Performance-first websites and systems — shipped fast, structured to rank.",
     icon: "workflow",
-    gradient: "from-[#5B5BD6]/30 via-[#7B6FED]/18 to-transparent",
-    featured: true,
   },
   {
     number: "03",
     title: "Growth",
     description:
-      "Improve discoverability, conversion, and measurable performance compounding over time.",
+      "Compounding systems for discovery, conversion, and measurable performance over time.",
     icon: "chart",
-    gradient: "from-[#5B5BD6]/20 via-[#7B6FED]/12 to-transparent",
   },
   {
     number: "04",
     title: "Advisory",
     description:
-      "Senior expertise embedded in your team for enterprise AI strategy and execution.",
+      "Senior expertise embedded in your team for AI strategy and growth operations.",
     icon: "compass",
-    gradient: "from-[#5B5BD6]/20 via-[#7B6FED]/12 to-transparent",
   },
 ];
 
-const APPLE = "cubic-bezier(0.25, 0.1, 0.25, 1)";
+const EASE = "cubic-bezier(0.25, 0.1, 0.25, 1)";
 
 function ProcessIcon({ icon }: { icon: string }) {
-  const size = 20;
+  const size = 22;
   const icons: Record<string, React.ReactNode> = {
     search: (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -52,110 +46,116 @@ function ProcessIcon({ icon }: { icon: string }) {
     ),
     workflow: (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 3v6m0 6v6M3 12h6m6 0h6" />
-        <circle cx="12" cy="12" r="2" />
+        <rect x="3" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="3" width="7" height="7" rx="1" />
+        <rect x="3" y="14" width="7" height="7" rx="1" />
+        <path d="M17.5 14v7M14 17.5h7" />
       </svg>
     ),
     chart: (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M3 20h18M6 16V8m5 8V4m5 12v-5" />
+        <path d="M3 3v18h18" />
+        <path d="M7 16l4-6 4 3 5-7" />
       </svg>
     ),
     compass: (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="12" r="9" />
-        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88" fill="currentColor" fillOpacity="0.15" />
+        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88" fill="currentColor" fillOpacity="0.2" />
       </svg>
     ),
   };
-  return <span className="text-accent">{icons[icon]}</span>;
+  return <>{icons[icon]}</>;
 }
 
 export function ProcessGrid() {
   return (
     <section
       aria-label="Our process"
-      className="theme-dark pb-24 md:pb-32 pt-4 md:pt-6"
+      data-theme="locked-dark"
+      className="py-24 md:py-32"
     >
       <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="mb-14 max-w-[680px] md:mb-18">
+          <Reveal>
+            <p className="mb-5 font-mono text-[13px] uppercase tracking-[0.08em] text-text-tertiary">
+              HOW WE WORK
+            </p>
+          </Reveal>
+          <Reveal delay={40}>
+            <h2 className="text-[36px] font-semibold leading-[1.06] tracking-tight text-text-primary md:text-[52px]">
+              A stronger foundation for growth.
+            </h2>
+          </Reveal>
+          <Reveal delay={90}>
+            <p className="mt-5 max-w-[560px] text-[17px] leading-[1.65] text-text-secondary md:text-[18px]">
+              A layered operating system for visibility, performance, and conversion,
+              designed to compound without adding noise.
+            </p>
+          </Reveal>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PROCESS_BLOCKS.map((block, i) => (
-            <Reveal key={block.title} delay={i * 80}>
+            <Reveal key={block.title} delay={80 + i * 60}>
               <div
-                data-theme="locked-dark"
-                className={cn(
-                  "group relative rounded-2xl overflow-hidden flex flex-col",
-                  "border border-edge bg-surface",
-                  "hover:-translate-y-1",
-                  "hover:border-[rgba(91,91,214,0.28)]",
-                  "hover:shadow-[0_8px_40px_rgba(91,91,214,0.09)]"
-                )}
+                className="process-glass-card group relative flex h-full min-h-[236px] flex-col overflow-hidden rounded-2xl p-7"
                 style={{
-                  height: 385,
-                  transition: `transform 620ms ${APPLE}, box-shadow 620ms ${APPLE}, border-color 620ms ${APPLE}`,
+                  transition: `transform 360ms ${EASE}, box-shadow 360ms ${EASE}, border-color 360ms ${EASE}`,
                 }}
               >
-                {/* Visual placeholder area */}
-                <div className="relative flex-1 min-h-0 overflow-hidden">
-                  <div className={cn(
-                    "absolute inset-0 bg-gradient-to-b",
-                    block.gradient,
-                    block.featured ? "opacity-100" : "opacity-70 group-hover:opacity-100"
-                  )}
-                    style={{ transition: `opacity 620ms ${APPLE}` }}
-                  />
+                {/* Top highlight edge — signature glass effect */}
+                <div
+                  className="absolute inset-x-0 top-0 h-px pointer-events-none"
+                  style={{
+                    background: "linear-gradient(to right, transparent 10%, rgba(255,255,255,0.12) 50%, transparent 90%)",
+                  }}
+                />
+
+                {/* Ghost number watermark */}
+                <span
+                  className="absolute right-5 top-4 font-mono text-[48px] font-bold leading-none select-none pointer-events-none"
+                  style={{ color: "rgba(255,255,255,0.04)" }}
+                  aria-hidden="true"
+                >
+                  {block.number}
+                </span>
+
+                {/* Icon */}
+                <div className="mb-8">
                   <div
-                    className="absolute top-0 left-0 right-0 h-[1px]"
-                    style={{ background: "linear-gradient(to right, transparent, var(--color-edge-strong), transparent)" }}
-                  />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div
-                      className="w-10 h-10 rounded-full flex items-center justify-center"
-                      style={{
-                        border: "1px solid var(--color-edge-strong)",
-                        background: "var(--color-surface-raised)",
-                        transition: `transform 550ms ${APPLE}`,
-                      }}
-                    >
-                      <div
-                        className="ml-0.5"
-                        style={{
-                          width: 0,
-                          height: 0,
-                          borderTop: "5px solid transparent",
-                          borderBottom: "5px solid transparent",
-                          borderLeft: "8px solid rgba(255,255,255,0.40)",
-                        }}
-                      />
-                    </div>
-                  </div>
-                  {block.featured && (
-                    <div
-                      className="absolute bottom-0 left-[10%] right-[10%] h-px"
-                      style={{ background: "linear-gradient(to right, transparent, rgba(91,91,214,0.45), transparent)" }}
-                    />
-                  )}
-                </div>
-
-                {/* Card content */}
-                <div className="p-5 pb-6 flex flex-col gap-3">
-                  <div className="flex items-center gap-3">
+                    className="process-icon-shell flex h-11 w-11 items-center justify-center rounded-xl text-accent"
+                    style={{
+                      background: "linear-gradient(145deg, rgba(91,91,214,0.20) 0%, rgba(91,91,214,0.08) 100%)",
+                      border: "1px solid rgba(91,91,214,0.24)",
+                      boxShadow: "inset 0 1px 0 rgba(255,255,255,0.08), 0 0 12px rgba(91,91,214,0.12)",
+                    }}
+                  >
                     <ProcessIcon icon={block.icon} />
-                    <h3 className="text-[18px] font-semibold tracking-tight text-text-primary">
-                      {block.title}
-                    </h3>
                   </div>
-                  <p className="text-[14px] leading-[1.6] text-text-secondary">
-                    {block.description}
-                  </p>
                 </div>
 
-                {/* Hover glow */}
+                <h3 className="text-[20px] font-semibold tracking-tight text-text-primary leading-tight mb-3">
+                  {block.title}
+                </h3>
+                <p className="text-[14px] leading-[1.65] text-text-secondary flex-1">
+                  {block.description}
+                </p>
+
+                {/* Bottom accent line */}
+                <div
+                  className="absolute bottom-0 inset-x-0 h-px pointer-events-none"
+                  style={{
+                    background: "linear-gradient(to right, transparent 15%, rgba(91,91,214,0.22) 50%, transparent 85%)",
+                  }}
+                />
+
+                {/* Hover accent glow overlay */}
                 <div
                   className="absolute inset-0 rounded-2xl pointer-events-none opacity-0 group-hover:opacity-100"
                   style={{
-                    background: "radial-gradient(ellipse at 50% 0%, rgba(91,91,214,0.05) 0%, transparent 65%)",
-                    transition: `opacity 620ms ${APPLE}`,
+                    background: "radial-gradient(ellipse 80% 50% at 50% 0%, rgba(91,91,214,0.09) 0%, transparent 70%)",
+                    transition: `opacity 360ms ${EASE}`,
                   }}
                 />
               </div>

@@ -1,4 +1,6 @@
 import { Reveal } from "@/components/ui/reveal";
+import { MethodAtmosphere } from "./method-atmosphere";
+import { MethodGrid } from "./method-grid";
 
 const STEPS = [
   {
@@ -29,15 +31,16 @@ export function Method() {
     <section
       aria-label="The Rebase method"
       data-theme="locked-dark"
-      className="py-24 md:py-32"
-      style={{
-        backgroundImage:
-          "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)",
-        backgroundSize: "40px 40px",
-        backgroundPosition: "center center",
-      }}
+      className="method-glass relative overflow-hidden py-24 md:py-32"
+      style={{ backgroundColor: "#0A0A0A" }}
     >
-      <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
+      {/* Evolving warm-to-cool atmospheric background */}
+      <MethodAtmosphere />
+
+      {/* Canvas grid with Gaussian magnetic cursor attraction */}
+      <MethodGrid />
+
+      <div className="relative z-[15] mx-auto max-w-[1200px] px-6 lg:px-8">
         <div className="max-w-[640px] mb-16 md:mb-20">
           <Reveal>
             <p className="font-mono text-[13px] tracking-[0.08em] uppercase text-text-tertiary mb-5">

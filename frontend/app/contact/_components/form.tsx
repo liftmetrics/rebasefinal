@@ -24,14 +24,42 @@ const labelClass =
 export function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    setError(null);
     setSending(true);
-    // Simulate form submission
-    await new Promise((r) => setTimeout(r, 800));
-    setSending(false);
-    setSubmitted(true);
+
+    const fd = new FormData(e.currentTarget);
+    const payload = {
+      name: fd.get("name"),
+      email: fd.get("email"),
+      company: fd.get("company"),
+      service: fd.get("service"),
+      budget: fd.get("budget"),
+      message: fd.get("message"),
+    };
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (!res.ok) {
+        const data = (await res.json().catch(() => null)) as { error?: string } | null;
+        setError(data?.error ?? "Something went wrong. Please try again.");
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setError("Network error. Check your connection and try again.");
+    } finally {
+      setSending(false);
+    }
   }
 
   if (submitted) {
@@ -78,6 +106,7 @@ export function ContactForm() {
               name="name"
               type="text"
               required
+              autoComplete="name"
               placeholder="Your name"
               className={inputClass}
               style={{ transition: `border-color 300ms ${EASE}` }}
@@ -92,6 +121,7 @@ export function ContactForm() {
               name="email"
               type="email"
               required
+              autoComplete="email"
               placeholder="you@company.com"
               className={inputClass}
               style={{ transition: `border-color 300ms ${EASE}` }}
@@ -107,6 +137,7 @@ export function ContactForm() {
             id="company"
             name="company"
             type="text"
+            autoComplete="organization"
             placeholder="Your company name"
             className={inputClass}
             style={{ transition: `border-color 300ms ${EASE}` }}
@@ -167,11 +198,18 @@ export function ContactForm() {
             name="message"
             required
             rows={5}
+            autoComplete="off"
             placeholder="What are you working on? What's the challenge? What does success look like?"
             className={`${inputClass} resize-none`}
             style={{ transition: `border-color 300ms ${EASE}` }}
           />
         </div>
+
+        {error && (
+          <p className="text-sm text-accent-2" role="alert">
+            {error}
+          </p>
+        )}
 
         <button
           type="submit"

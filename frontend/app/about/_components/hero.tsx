@@ -1,14 +1,14 @@
-import { HeroAccentHaze } from "@/components/ui/hero-accent-haze";
+import { HomeHeroAtmosphere } from "@/components/home/home-hero-atmosphere";
 import { Reveal } from "@/components/ui/reveal";
 
 export function AboutHero() {
   return (
     <section
       aria-label="About Rebase"
-      className="theme-dark relative overflow-hidden pt-40 pb-20 md:pt-52 md:pb-28"
+      className="home-hero-section theme-dark relative overflow-hidden bg-dark pt-40 pb-20 md:pt-52 md:pb-28"
     >
-      <HeroAccentHaze />
-      <div className="relative z-10 mx-auto max-w-[1120px] px-6 lg:px-8">
+      <HomeHeroAtmosphere variant="about" />
+      <div className="home-hero-foreground relative z-10 mx-auto max-w-[1120px] px-6 lg:px-8">
         <Reveal>
           <div className="inline-flex items-center gap-2 rounded-full border border-edge px-4 py-1.5 mb-8">
             <span className="block w-1.5 h-1.5 rounded-full bg-accent" />
@@ -32,7 +32,6 @@ export function AboutHero() {
           </p>
         </Reveal>
 
-        {/* Pull-quote — sets the tone without dense text */}
         <Reveal delay={180}>
           <blockquote className="mt-20 max-w-[520px] border-l-2 border-accent/40 pl-5">
             <p className="text-[17px] md:text-[19px] leading-[1.55] text-text-secondary italic">

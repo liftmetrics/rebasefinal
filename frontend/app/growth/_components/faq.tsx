@@ -6,23 +6,23 @@ import { Reveal } from "@/components/ui/reveal";
 const FAQS = [
   {
     q: "How quickly will we see results?",
-    a: "Quick wins (technical fixes, conversion improvements) show impact in the first 4–6 weeks. Compounding organic growth typically becomes measurable by month 3 and accelerates from there.",
+    a: "Quick wins show impact in 4–6 weeks. Compounding organic growth becomes measurable by month 3 and accelerates from there.",
   },
   {
     q: "Do we need a new website first?",
-    a: "Not necessarily. We can run growth programs on your existing site. But if the technical foundation is holding back performance, we'll recommend a Build engagement first — and the growth work will compound faster on a stronger base.",
+    a: "Not necessarily. We can run growth on your existing site. If the foundation is limiting performance, we'll recommend a Build engagement first.",
   },
   {
-    q: "What's the minimum engagement length?",
-    a: "We recommend a 6-month commitment. Growth systems need time to compound. One-month experiments rarely produce sustainable results.",
+    q: "What's the minimum engagement?",
+    a: "We recommend 6 months. Growth systems need time to compound — one-month experiments rarely produce sustainable results.",
   },
   {
     q: "How is this different from an agency retainer?",
-    a: "We build systems, not dependencies. Every sprint delivers infrastructure you own — optimized pages, measurement frameworks, content engines. If we stop working together, the systems keep working for you.",
+    a: "We build systems, not dependencies. Every sprint delivers infrastructure you own. If we stop working together, the systems keep working.",
   },
   {
     q: "Can you work alongside our internal team?",
-    a: "Absolutely. Most clients have internal marketing teams. We embed alongside them — providing senior strategy, execution support, and specialized expertise they don't have in-house.",
+    a: "Most clients have internal marketing teams. We embed alongside them — providing senior strategy and specialized expertise they don't have in-house.",
   },
 ];
 

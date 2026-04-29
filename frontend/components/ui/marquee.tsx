@@ -1,11 +1,20 @@
 "use client";
 
+import { Children, cloneElement, isValidElement } from "react";
 import { cn } from "@/lib/utils";
 
 interface MarqueeProps {
   children: React.ReactNode;
   className?: string;
   reverse?: boolean;
+}
+
+function withMarqueeKeys(children: React.ReactNode, suffix: string) {
+  return Children.map(children, (child, i) =>
+    isValidElement(child)
+      ? cloneElement(child, { key: `${suffix}-${child.key ?? i}` })
+      : child,
+  );
 }
 
 export function Marquee({ children, className, reverse = false }: MarqueeProps) {
@@ -20,8 +29,8 @@ export function Marquee({ children, className, reverse = false }: MarqueeProps) 
           "group-hover:[animation-play-state:paused]"
         )}
       >
-        {children}
-        {children}
+        {withMarqueeKeys(children, "m1")}
+        {withMarqueeKeys(children, "m2")}
       </div>
     </div>
   );

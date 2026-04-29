@@ -8,7 +8,7 @@ import {
   useSyncExternalStore,
 } from "react";
 
-type Theme = "dark" | "light";
+type Theme = "dark";
 
 interface ThemeCtx {
   theme: Theme;
@@ -22,18 +22,12 @@ export function useTheme() {
 }
 
 function readStoredTheme(): Theme {
-  try {
-    const stored = localStorage.getItem("rb-theme") as Theme | null;
-    if (stored === "light" || stored === "dark") return stored;
-  } catch {
-    /* private mode / blocked storage */
-  }
   return "dark";
 }
 
 /** Keep in sync with the inline script in `app/layout.tsx`. */
-function applyThemeClass(next: Theme) {
-  document.documentElement.classList.toggle("light", next === "light");
+function applyThemeClass() {
+  document.documentElement.classList.remove("light");
 }
 
 function notifyThemeListeners() {
@@ -45,8 +39,7 @@ function subscribe(onStoreChange: () => void) {
 
   const onStorage = (e: StorageEvent) => {
     if (e.key !== "rb-theme" || e.newValue == null) return;
-    const t = e.newValue === "light" ? "light" : "dark";
-    applyThemeClass(t);
+    applyThemeClass();
     onStoreChange();
   };
 
@@ -59,7 +52,7 @@ function subscribe(onStoreChange: () => void) {
 }
 
 function getThemeSnapshot(): Theme {
-  return document.documentElement.classList.contains("light") ? "light" : "dark";
+  return "dark";
 }
 
 function getServerThemeSnapshot(): Theme {
@@ -71,20 +64,18 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   /* Align DOM with localStorage once (head script already ran; this handles edge cases). */
   useLayoutEffect(() => {
-    const stored = readStoredTheme();
-    applyThemeClass(stored);
+    readStoredTheme();
+    applyThemeClass();
     notifyThemeListeners();
   }, []);
 
   const toggle = useCallback(() => {
-    const current = getThemeSnapshot();
-    const next = current === "dark" ? "light" : "dark";
     try {
-      localStorage.setItem("rb-theme", next);
+      localStorage.setItem("rb-theme", "dark");
     } catch {
-      /* still flip DOM */
+      /* still enforce DOM */
     }
-    applyThemeClass(next);
+    applyThemeClass();
     notifyThemeListeners();
   }, []);
 

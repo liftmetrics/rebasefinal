@@ -25,9 +25,10 @@ function ArrowIcon() {
 
 interface BlogRelatedProps {
   posts: BlogPost[];
+  basePath?: string;
 }
 
-export function BlogRelated({ posts }: BlogRelatedProps) {
+export function BlogRelated({ posts, basePath = "/blog" }: BlogRelatedProps) {
   return (
     <div>
       <h2 className="mb-10 text-3xl font-medium tracking-tight text-text-primary md:text-4xl">
@@ -47,7 +48,7 @@ export function BlogRelated({ posts }: BlogRelatedProps) {
                 "hover:border-[rgba(91,91,214,0.18)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.08)]"
               )}
             >
-              <Link href={`/blog/${post.slug}`}>
+              <Link href={`${basePath}/${post.slug}`}>
                 <figure className="mb-6 aspect-[370/399] overflow-hidden rounded-lg">
                   <Image
                     src={post.thumbnail}
@@ -59,7 +60,7 @@ export function BlogRelated({ posts }: BlogRelatedProps) {
                 </figure>
               </Link>
 
-              <Link href={`/blog/${post.slug}`}>
+              <Link href={`${basePath}/${post.slug}`}>
                 <h3 className="blog-card-title text-xl font-medium leading-tight tracking-tight text-text-primary md:text-2xl lg:text-[27px]">
                   {post.title}
                 </h3>
@@ -72,10 +73,10 @@ export function BlogRelated({ posts }: BlogRelatedProps) {
               )}
 
               <Link
-                href={`/blog/${post.slug}`}
+                href={`${basePath}/${post.slug}`}
                 className="blog-card-meta mt-5 inline-flex items-center text-sm font-medium text-text-secondary md:mt-8"
               >
-                3 minute read
+                {post.readingTime} min read
                 <ArrowIcon />
               </Link>
             </div>

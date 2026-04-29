@@ -28,7 +28,7 @@ export function GrowthCTA() {
           <Reveal delay={120}>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
               <Button variant="primary" size="lg" href="/contact">
-                Book a Call
+                Book a demo
               </Button>
               <Button variant="secondary" size="lg" href="/build">
                 Explore Build

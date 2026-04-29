@@ -3,26 +3,23 @@
 
 /* ═══════════════════════════════════════════════════════════════
    REBASE DESIGN SYSTEM — globals.css
+   Designer-facing summary (tokens, glass, palette): docs/VISUAL_DESIGN_GUIDE.md
    ───────────────────────────────────────────────────────────────
    LAYER ORDER (top → bottom = lowest → highest priority):
      1. @theme inline   — Tailwind color tokens (hex only)
      2. :root           — Raw text palette + resolved defaults
-     3. Theme classes   — .theme-dark / .theme-light per section
-     4. html.light      — Global light-mode token overrides
-     5. locked-dark     — Sections that NEVER invert (data attr)
-     6. @layer utilities — Semantic text classes
-     7. Animations      — Keyframes + named animation helpers
-     8. Transitions     — Apple-style easing overrides
-     9. Base            — html, body, selection, focus, utilities
+     3. Theme class     — .theme-dark per section
+     4. locked-dark     — Sections with forced dark tokens (data attr)
+     5. @layer utilities — Semantic text classes
+     6. Animations      — Keyframes + named animation helpers
+     7. Transitions     — Apple-style easing overrides
+     8. Base            — html, body, selection, focus, utilities
 
    USAGE RULES FOR NEW PAGES / COMPONENTS:
    ─────────────────────────────────────────
-   • Add .theme-dark  to every <section>/<header>/<footer> on a dark bg.
-   • Add .theme-light to every <section> on a light bg.
+   • Add .theme-dark  to every <section>/<header>/<footer>.
    • Use text-text-primary / text-text-secondary / text-text-tertiary
      for ALL content text. Never use text-gray-* or text-fg-*.
-   • For a section that must stay dark even in light mode (e.g. a
-     dark band on a light page), add data-theme="locked-dark".
    • Never put rgba() values inside @theme inline — Tailwind v4
      cannot parse them. Put them in :root instead.
 ═══════════════════════════════════════════════════════════════ */
@@ -37,8 +34,8 @@
   --color-dark-alt:       #0F0F0F;
   --color-soft-dark:      #111111;
   --color-surface:        #141414;
-  --color-surface-raised: #1A1A1A;
-  --color-surface-hover:  #202020;
+  --color-surface-raised: #1B1B1B;
+  --color-surface-hover:  #222222;
 
   /* Legacy fg (hex — Tailwind-safe, used by non-text utilities) */
   --color-fg:           #F5F5F5;
@@ -47,9 +44,9 @@
   --color-fg-muted:     #525252;
 
   /* Borders */
-  --color-edge:        rgba(255,255,255,0.08);
-  --color-edge-soft:   rgba(255,255,255,0.05);
-  --color-edge-strong: rgba(255,255,255,0.13);
+  --color-edge:        rgba(255,255,255,0.085);
+  --color-edge-soft:   rgba(255,255,255,0.055);
+  --color-edge-strong: rgba(255,255,255,0.145);
 
   /* Accent */
   --color-accent:      #5B5BD6;
@@ -61,8 +58,8 @@
   --color-contrast-fg: #0A0A0A;
 
   /* Glass nav */
-  --color-glass:      rgba(10,10,10,0.75);
-  --color-glass-edge: rgba(255,255,255,0.07);
+  --color-glass:      rgba(12,12,14,0.42);
+  --color-glass-edge: rgba(255,255,255,0.09);
 
   /* Typography */
   --font-sans: var(--font-geist-sans);
@@ -80,28 +77,20 @@
    default to dark and are overridden per theme context.
    ─────────────────────────────────────────────────────────── */
 :root {
-  --text-dark-primary:    rgba(255,255,255,0.96);
-  --text-dark-secondary:  rgba(255,255,255,0.70);
-  --text-dark-tertiary:   rgba(255,255,255,0.46);
+  --text-dark-primary:    rgba(255,255,255,0.97);
+  --text-dark-secondary:  rgba(255,255,255,0.74);
+  --text-dark-tertiary:   rgba(255,255,255,0.52);
 
-  --text-light-primary:   rgba(10,10,10,0.94);
-  --text-light-secondary: rgba(10,10,10,0.68);
-  --text-light-tertiary:  rgba(10,10,10,0.46);
-
-  /* Resolved aliases — default to dark; overridden by theme classes */
   --text-primary:   var(--text-dark-primary);
   --text-secondary: var(--text-dark-secondary);
   --text-tertiary:  var(--text-dark-tertiary);
 }
 
 
-/* ── 3. SECTION THEME CLASSES ──────────────────────────────────
-   Apply one of these to every section, header, and footer so
+/* ── 3. SECTION THEME CLASS ──────────────────────────────────
+   Apply .theme-dark to every section, header, and footer so
    text tokens are always explicitly resolved, never inherited
    from an unknown ancestor.
-
-   .theme-dark  → white text on dark background
-   .theme-light → dark text on light background
    ─────────────────────────────────────────────────────────── */
 .theme-dark {
   --text-primary:   var(--text-dark-primary);
@@ -109,146 +98,416 @@
   --text-tertiary:  var(--text-dark-tertiary);
 }
 
-.theme-light {
-  --text-primary:   var(--text-light-primary);
-  --text-secondary: var(--text-light-secondary);
-  --text-tertiary:  var(--text-light-tertiary);
+/* Nav glass: slightly more opaque than --color-glass so ~15% less backlight bleed */
+.nav-chrome__glass {
+  background:
+    linear-gradient(180deg, rgba(255, 252, 245, 0.035), rgba(255, 255, 255, 0)),
+    rgba(10, 10, 10, 0.56);
+  transition: background 360ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.nav-chrome__glass--dense {
+  background:
+    linear-gradient(180deg, rgba(255, 252, 245, 0.045), rgba(255, 255, 255, 0)),
+    rgba(10, 10, 10, 0.82);
 }
 
-
-/* ── 4. HTML.LIGHT — GLOBAL LIGHT MODE ────────────────────────
-   When the user switches to light mode, background tokens flip
-   to near-white values. .theme-dark sections also get their
-   text tokens flipped (rule below) because their backgrounds
-   flip too. Headings are explicitly set to near-black to beat
-   any utility class specificity (no !important needed here —
-   html.light h2 has specificity (0,1,2) which beats any
-   single-class utility at (0,1,0)).
-   ─────────────────────────────────────────────────────────── */
-html.light {
-  /* Backgrounds */
-  --color-dark:           #F5F5F7;
-  --color-dark-alt:       #F0F0F2;
-  --color-soft-dark:      #EBEBED;
-  --color-surface:        #E8E8EA;
-  --color-surface-raised: #DFDFE2;
-  --color-surface-hover:  #D5D5D8;
-
-  /* Legacy fg tokens */
-  --color-fg:           #1A1A1A;
-  --color-fg-secondary: #3C3C3E;
-  --color-fg-tertiary:  #6C6C70;
-  --color-fg-muted:     #AEAEB2;
-
-  /* Borders */
-  --color-edge:        rgba(0,0,0,0.09);
-  --color-edge-soft:   rgba(0,0,0,0.08); /* raised from 0.05 so grid lines are visible */
-  --color-edge-strong: rgba(0,0,0,0.14);
-
-  /* Accent unchanged */
-  --color-accent:      #5B5BD6;
-  --color-accent-2:    #7B6FED;
-  --color-accent-glow: rgba(91,91,214,0.10);
-
-  /* Contrast CTA flips */
-  --color-contrast:    #1A1A1A;
-  --color-contrast-fg: #FFFFFF;
-
-  /* Glass nav */
-  --color-glass:      rgba(245,245,247,0.82);
-  --color-glass-edge: rgba(0,0,0,0.08);
-
-  /* Text token aliases flip to light scale */
-  --text-primary:   var(--text-light-primary);
-  --text-secondary: var(--text-light-secondary);
-  --text-tertiary:  var(--text-light-tertiary);
+@media (prefers-reduced-motion: reduce) {
+  .nav-chrome__glass {
+    transition-duration: 0.01ms;
+  }
 }
 
-/* Light-mode body & heading resets */
-html.light body {
-  background: #F5F5F7 !important;
-  /* Reinforce token-driven default color (body.theme-dark resolves via html.light .theme-dark) */
-  color: var(--text-primary);
+/* ── HERO GLASS EDGE EFFECT ─────────────────────────────────────────────────
+   Apple-style ambient light catching the rim of the hero rectangle.
+   Three layers:
+     1. Top rim  — warm-cream catchlight; brightest at the 1px hairline, soft
+                   diffuse glow fading over ~56px
+     2. Left rim — neutral-warm specular; very thin, fades by ~40px
+     3. Right rim — cool-blue specular (mirrors the cool side of the arc)
+   Corner blooms at top-left (warm) and top-right (cool) add micro-depth.
+   All opacities are deliberately kept below 0.15 — just enough to feel
+   intentional without adding visual noise.
+────────────────────────────────────────────────────────────────────────── */
+.home-hero-section {
+  border-top: 1px solid rgba(232, 215, 188, 0.12);
 }
 
-html.light h1, html.light h2, html.light h3,
-html.light h4, html.light h5, html.light h6 {
-  /* Specificity (0,1,2) — beats single-class utilities. No !important needed. */
-  color: rgba(10,10,10,0.94);
-}
-html.light p        { color: rgba(10,10,10,0.68); }
-html.light .font-mono { color: rgba(10,10,10,0.46); }
-html.light ::selection { background: #5B5BD6; color: #fff; }
-
-/* .theme-dark sections in light mode: their bg-* tokens also
-   flipped to near-white above, so text must flip to dark too. */
-html.light .theme-dark {
-  --text-primary:   var(--text-light-primary);
-  --text-secondary: var(--text-light-secondary);
-  --text-tertiary:  var(--text-light-tertiary);
-}
-
-/*
-  Global html.light h1–h6 / p color rules (below) intentionally beat single-class
-  utilities at (0,1,0). Re-apply semantic text tokens inside .theme-dark so nav,
-  hero, and sections keep correct hierarchy in light mode.
-*/
-html.light .theme-dark .text-text-primary {
-  color: var(--text-primary);
-}
-html.light .theme-dark .text-text-secondary {
-  color: var(--text-secondary);
-}
-html.light .theme-dark .text-text-tertiary {
-  color: var(--text-tertiary);
-}
-html.light .theme-dark h1.text-text-primary,
-html.light .theme-dark h2.text-text-primary,
-html.light .theme-dark h3.text-text-primary {
-  color: var(--text-primary);
-}
-html.light .theme-dark p.text-text-secondary {
-  color: var(--text-secondary);
-}
-html.light .theme-dark p.text-text-tertiary {
-  color: var(--text-tertiary);
-}
-
-/* Light mode: fixed nav chrome — readable logo / links / toggle over pale hero */
-html.light header.theme-dark {
-  background-color: color-mix(in srgb, var(--color-dark) 86%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--color-edge-soft);
+.home-hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: auto;
+  cursor: default;
+  background:
+    /* ① Top rim: warm-cream catchlight */
+    linear-gradient(
+      180deg,
+      rgba(237, 220, 195, 0.18) 0px,
+      rgba(237, 220, 195, 0.095) 1px,
+      rgba(237, 220, 195, 0.043) 12px,
+      rgba(237, 220, 195, 0.015) 28px,
+      transparent 68px
+    ),
+    /* ② Left rim: neutral-warm specular */
+    linear-gradient(
+      90deg,
+      rgba(255, 250, 242, 0.09)  0px,
+      rgba(255, 250, 242, 0.038) 2px,
+      rgba(255, 250, 242, 0.012) 16px,
+      transparent 52px
+    ),
+    /* ③ Right rim: cool specular */
+    linear-gradient(
+      270deg,
+      rgba(180, 210, 252, 0.065)  0px,
+      rgba(180, 210, 252, 0.025) 2px,
+      transparent 48px
+    ),
+    /* ④ Top-left corner bloom: warm cream */
+    radial-gradient(
+      ellipse 26% 20% at 0% 0%,
+      rgba(255, 248, 232, 0.105) 0%,
+      transparent 62%
+    ),
+    /* ⑤ Top-right corner bloom: cool blue */
+    radial-gradient(
+      ellipse 22% 18% at 100% 0%,
+      rgba(180, 210, 255, 0.075) 0%,
+      transparent 60%
+    );
 }
 
-/* Homepage hero: isolate stacking so blend modes never interact with foreground */
-html.light .home-hero-section {
+/* ── HOMEPAGE DARK GLASS VARIANT (hp-glass) ────────────────────────────────
+   Edge vignette + bottom weight — the two signatures of dark glass.
+   All values are kept well below 0.35 opacity — "felt not seen".
+────────────────────────────────────────────────────────────────────────── */
+
+.hp-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background:
+    /* Radial vignette: center fully clear, edges softly darkened */
+    radial-gradient(
+      ellipse 88% 82% at 50% 50%,
+      transparent              34%,
+      rgba(2, 1, 7, 0.13)     68%,
+      rgba(2, 1, 7, 0.24)    100%
+    ),
+    /* Bottom weight: dark glass is heavier at its base */
+    linear-gradient(
+      0deg,
+      rgba(3, 2, 8, 0.28)  0%,
+      rgba(3, 2, 8, 0.09)  16%,
+      transparent           42%
+    );
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   METHOD SECTION ATMOSPHERE  (method-atm*)
+   Dark-glass evolving background for the "Rebase Method" section.
+   Same warm-to-cool palette as the hero atmospheres, but darker and
+   more restrained — the grid canvas sits on top.
+
+   Three layers: dark (static), warm (drift), cool (counter-drift).
+   Warm + cool blobs are also shifted ±4 px by mouse via CSS custom
+   properties --mat-x / --mat-y set by the JS component.
+
+   Glass depth via .method-glass on the <section>:
+     · Inset radial vignette
+     · Top/bottom rim catchlights (1px warm-to-cool gradient)
+     · Subtle top/bottom linear glow
+   ══════════════════════════════════════════════════════════════════ */
+
+.method-atm {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* ① Dark foundation — keeps everything grounded near-black */
+.method-atm__dark {
+  position: absolute;
+  inset: -18%;
+  filter: blur(180px);
+  -webkit-filter: blur(180px);
+  background:
+    radial-gradient(ellipse 130% 52% at 50%  5%,  rgba(3,  2,  9,  0.99) 0%, transparent 56%),
+    radial-gradient(ellipse  80% 62% at  4%  65%, rgba(8,  5,  28, 0.99) 0%, transparent 52%),
+    radial-gradient(ellipse  74% 58% at 96%  62%, rgba(4,  8,  38, 0.99) 0%, transparent 50%),
+    radial-gradient(ellipse 120% 56% at 50%  92%, rgba(5,  3,  12, 0.99) 0%, transparent 50%);
+}
+
+/* ② Warm amber-cream blob — rich color, full saturation */
+.method-atm__warm {
+  position: absolute;
+  inset: -18%;
+  filter: blur(220px);
+  -webkit-filter: blur(220px);
+  will-change: transform, opacity;
+  animation: mat-warm-drift 73s ease-in-out infinite;
+  transform: translate(
+    calc(var(--mat-x) * 4px),
+    calc(var(--mat-y) * 4px)
+  );
+  background:
+    radial-gradient(ellipse 56% 22% at 26% 52%, rgba(215, 175, 115, 0.88) 0%, rgba(190, 148, 82, 0.44) 36%, transparent 60%),
+    radial-gradient(ellipse 38% 16% at 48% 48%, rgba(245, 228, 195, 0.72) 0%, transparent 52%);
+}
+
+@keyframes mat-warm-drift {
+  0%   { transform: translate(calc(var(--mat-x) * 4px),         calc(var(--mat-y) * 4px))         scale(1.00); opacity: 0.72; }
+  24%  { transform: translate(calc(3.5% + var(--mat-x) * 4px),  calc(-2% + var(--mat-y) * 4px))   scale(1.06); opacity: 0.84; }
+  52%  { transform: translate(calc(-2% + var(--mat-x) * 4px),   calc(3% + var(--mat-y) * 4px))    scale(0.95); opacity: 0.60; }
+  78%  { transform: translate(calc(3% + var(--mat-x) * 4px),    calc(0.5% + var(--mat-y) * 4px))  scale(1.04); opacity: 0.78; }
+  100% { transform: translate(calc(var(--mat-x) * 4px),         calc(var(--mat-y) * 4px))         scale(1.00); opacity: 0.72; }
+}
+
+/* ③ Cool indigo-blue blob — richer, wider, counter-drift */
+.method-atm__cool {
+  position: absolute;
+  inset: -18%;
+  filter: blur(240px);
+  -webkit-filter: blur(240px);
+  will-change: transform, opacity;
+  animation: mat-cool-drift 89s ease-in-out infinite;
+  transform: translate(
+    calc(var(--mat-x) * -3px),
+    calc(var(--mat-y) * -3px)
+  );
+  background:
+    radial-gradient(ellipse 50% 24% at 72% 48%, rgba(72, 118, 210, 0.72) 0%, rgba(48, 82, 175, 0.34) 40%, transparent 62%),
+    radial-gradient(ellipse 30% 14% at 82% 42%, rgba(110, 140, 230, 0.42) 0%, transparent 56%);
+}
+
+@keyframes mat-cool-drift {
+  0%   { transform: translate(calc(var(--mat-x) * -3px),          calc(var(--mat-y) * -3px))          scale(1.00); opacity: 0.74; }
+  30%  { transform: translate(calc(-3.5% + var(--mat-x) * -3px),  calc(2% + var(--mat-y) * -3px))     scale(1.06); opacity: 0.60; }
+  60%  { transform: translate(calc(2.5% + var(--mat-x) * -3px),   calc(-3% + var(--mat-y) * -3px))    scale(0.94); opacity: 0.88; }
+  85%  { transform: translate(calc(-1.5% + var(--mat-x) * -3px),  calc(0.8% + var(--mat-y) * -3px))   scale(1.03); opacity: 0.66; }
+  100% { transform: translate(calc(var(--mat-x) * -3px),          calc(var(--mat-y) * -3px))          scale(1.00); opacity: 0.74; }
+}
+
+/* ── Glass section treatment (.method-glass) ─────────────────────── */
+
+/* Top + bottom rim: warm-to-cool gradient catchlight */
+.method-glass {
+  border-top:    1px solid rgba(210, 195, 172, 0.07);
+  border-bottom: 1px solid rgba(210, 195, 172, 0.05);
+}
+
+/* Top rim gradient overlay */
+.method-glass::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  z-index: 20;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent                    0%,
+    rgba(180, 140, 90, 0.10)      20%,
+    rgba(235, 218, 192, 0.18)     46%,
+    rgba(170, 200, 248, 0.14)     72%,
+    rgba(140, 175, 240, 0.06)     88%,
+    transparent                   100%
+  );
+}
+
+/* Vignette + glass glow */
+.method-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  background:
+    /* Radial vignette — darker edges, clear centre */
+    radial-gradient(
+      ellipse 86% 78% at 50% 50%,
+      transparent              30%,
+      rgba(2, 1, 7, 0.22)     72%,
+      rgba(2, 1, 7, 0.36)    100%
+    ),
+    /* Top inner glow — just below the glass rim */
+    linear-gradient(
+      180deg,
+      rgba(232, 215, 188, 0.035) 0px,
+      rgba(232, 215, 188, 0.012) 20px,
+      transparent 60px
+    ),
+    /* Bottom inner glow — very subtle warm base */
+    linear-gradient(
+      0deg,
+      rgba(195, 165, 115, 0.020) 0px,
+      transparent 40px
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .method-atm__warm,
+  .method-atm__cool { animation: none; }
+}
+
+/* ── FOOTER DARK GLASS EFFECT (footer-glass) ────────────────────────────────
+   Turns the footer into a dark glass surface:
+   · Gradient top rim (::after) — warm-to-cool catchlight instead of
+     a flat uniform border
+   · Atmospheric depth (::before) — ultra-faint warm/cool blooms embedded
+     in the near-black, creating the sense of looking through thick dark glass
+────────────────────────────────────────────────────────────────────────── */
+.footer-glass {
+  /* Subtle glass top border — just visible enough to read as a physical edge */
+  border-top: 1px solid rgba(210, 195, 172, 0.09);
+}
+
+/* Atmospheric depth — barely-there warm/cool fields inside the dark glass */
+.footer-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    /* Top inner glow — light just inside the glass rim */
+    linear-gradient(
+      180deg,
+      rgba(232, 215, 188, 0.052) 0px,
+      rgba(232, 215, 188, 0.022) 18px,
+      transparent 58px
+    ),
+    /* Warm amber bloom — deep upper-left, like a warm source through glass */
+    radial-gradient(
+      ellipse 72% 52% at 0% 0%,
+      rgba(175, 135, 80, 0.040) 0%,
+      transparent 66%
+    ),
+    /* Cool blue depth — lower-right, ambient cool source */
+    radial-gradient(
+      ellipse 58% 52% at 100% 100%,
+      rgba(44, 85, 162, 0.030) 0%,
+      transparent 62%
+    );
+}
+
+/* Warm-to-cool gradient rim — replaces the flat border with a cinematic catchlight */
+.footer-glass::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent                        0%,
+    rgba(180, 140,  90, 0.13)         18%,
+    rgba(235, 218, 192, 0.22)         44%,
+    rgba(170, 200, 248, 0.17)         70%,
+    rgba(140, 175, 240, 0.08)         88%,
+    transparent                       100%
+  );
+}
+
+.footer-wordmark {
+  position: absolute;
+  left: 50%;
+  bottom: -0.24em;
+  z-index: 1;
+  width: max-content;
+  pointer-events: none;
+  user-select: none;
+  transform: translateX(-50%);
+  font-size: clamp(8rem, 24vw, 22rem);
+  font-weight: 800;
+  line-height: 0.78;
+  letter-spacing: -0.105em;
+  color: transparent;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 252, 245, 0.105) 0%,
+      rgba(255, 255, 255, 0.058) 34%,
+      rgba(180, 210, 252, 0.048) 68%,
+      rgba(255, 255, 255, 0.034) 100%
+    );
+  background-clip: text;
+  -webkit-background-clip: text;
+  text-transform: lowercase;
   isolation: isolate;
-  background-color: var(--color-dark);
+  mix-blend-mode: screen;
+  filter: blur(0.2px) drop-shadow(0 0 18px rgba(255, 252, 245, 0.035));
+  transition:
+    filter 700ms var(--ease-premium),
+    opacity 700ms var(--ease-premium);
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.54) 28%,
+    black 58%,
+    black 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.54) 28%,
+    black 58%,
+    black 100%
+  );
 }
 
-html.light .home-hero-foreground {
-  isolation: isolate;
+.footer-wordmark::before {
+  content: "";
+  position: absolute;
+  inset: -0.08em -0.04em -0.06em;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.985);
+  background:
+    radial-gradient(ellipse 52% 42% at 42% 44%, rgba(255, 252, 245, 0.105), transparent 68%),
+    radial-gradient(ellipse 42% 38% at 64% 52%, rgba(180, 210, 252, 0.07), transparent 72%);
+  filter: blur(34px);
+  transition:
+    opacity 520ms var(--ease-premium),
+    transform 700ms var(--ease-premium);
 }
 
+@media (hover: hover) {
+  .footer-wordmark:hover {
+    filter:
+      blur(0.2px)
+      drop-shadow(0 0 20px rgba(255, 252, 245, 0.06))
+      drop-shadow(0 0 28px rgba(180, 210, 252, 0.04));
+  }
+
+  .footer-wordmark:hover::before {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 639px) {
+  .footer-wordmark {
+    left: 42%;
+    bottom: -0.16em;
+    font-size: clamp(7rem, 40vw, 11rem);
+  }
+}
 
 /* ── 5. LOCKED-DARK SECTIONS ───────────────────────────────────
    Use data-theme="locked-dark" on any section that must render
-   with a dark background and white text in BOTH themes — e.g. a
-   contrast band, a results carousel, a dark CTA block on a
-   light page.
-
-   The attribute selector raises specificity to (0,2,2) for
-   headings, which beats html.light h2 at (0,1,2). No !important
-   required for text; background uses !important as a safety net
-   since it may be set via a Tailwind bg-* class.
+   with a dark background and white text.
    ─────────────────────────────────────────────────────────── */
-[data-theme="locked-dark"],
-html.light [data-theme="locked-dark"] {
-  /* Reset all background & border tokens to dark values so any
-     bg-*, border-edge, bg-surface etc. used by child elements
-     resolve to dark colours regardless of the global theme. */
+[data-theme="locked-dark"] {
   --color-dark:           #0A0A0A;
   --color-dark-alt:       #0F0F0F;
   --color-surface:        #141414;
@@ -257,28 +516,9 @@ html.light [data-theme="locked-dark"] {
   --color-edge:           rgba(255,255,255,0.08);
   --color-edge-soft:      rgba(255,255,255,0.05);
   --color-edge-strong:    rgba(255,255,255,0.13);
-  /* Text tokens always white */
   --text-primary:   var(--text-dark-primary);
   --text-secondary: var(--text-dark-secondary);
   --text-tertiary:  var(--text-dark-tertiary);
-}
-
-/* Heading & paragraph override.
-   Specificity (0,2,2) beats html.light h2 at (0,1,2) — no !important needed.
-   Applies when locked-dark is on the section itself OR on a child card. */
-html.light [data-theme="locked-dark"] h1,
-html.light [data-theme="locked-dark"] h2,
-html.light [data-theme="locked-dark"] h3,
-html.light [data-theme="locked-dark"] h4,
-html.light [data-theme="locked-dark"] h5,
-html.light [data-theme="locked-dark"] h6 {
-  color: rgba(255,255,255,0.96);
-}
-html.light [data-theme="locked-dark"] p {
-  color: rgba(255,255,255,0.68);
-}
-html.light [data-theme="locked-dark"] span {
-  color: inherit;
 }
 
 
@@ -294,6 +534,17 @@ html.light [data-theme="locked-dark"] span {
   .text-text-primary   { color: var(--text-primary);   }
   .text-text-secondary { color: var(--text-secondary); }
   .text-text-tertiary  { color: var(--text-tertiary);  }
+
+  /*
+   * Surfaces & borders that must follow runtime tokens (locked-dark).
+   * Tailwind @theme can bake static hex into bg-surface / border-edge utilities.
+   */
+  .bg-surface-resolved {
+    background-color: var(--color-surface);
+  }
+  .border-edge-resolved {
+    border-color: var(--color-edge);
+  }
 }
 
 
@@ -301,6 +552,172 @@ html.light [data-theme="locked-dark"] span {
 @keyframes marquee {
   from { transform: translateX(0%); }
   to   { transform: translateX(-50%); }
+}
+
+/* ── How We Work: dark glass cards ─────────────────────────────────────── */
+/*
+  backdrop-filter + layered gradient give genuine depth.
+  Border uses rgba so it stays crisp without token conflicts.
+  Hover pushes up + accent ring via box-shadow (avoids inline-style specificity).
+*/
+.process-glass-card {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.065) 0%,
+    rgba(255, 255, 255, 0.024) 55%,
+    rgba(91, 91, 214, 0.042) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.105);
+  box-shadow:
+    0 2px 22px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(18px) saturate(1.45);
+  -webkit-backdrop-filter: blur(18px) saturate(1.45);
+}
+
+.process-glass-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(180, 210, 252, 0.2);
+  box-shadow:
+    0 18px 58px rgba(0, 0, 0, 0.58),
+    0 0 0 1px rgba(91, 91, 214, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.process-icon-shell {
+  transition:
+    transform 360ms var(--ease-premium),
+    border-color 360ms var(--ease-premium),
+    box-shadow 360ms var(--ease-premium),
+    color 360ms var(--ease-premium);
+}
+
+@media (hover: hover) {
+  .process-glass-card:hover .process-icon-shell {
+    transform: translate3d(0, -2px, 0);
+    color: #7B6FED;
+    border-color: rgba(180, 210, 252, 0.24) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.11),
+      0 10px 26px rgba(91, 91, 214, 0.12) !important;
+  }
+}
+
+.services-row {
+  transition:
+    background-color 360ms var(--ease-premium),
+    box-shadow 360ms var(--ease-premium),
+    transform 360ms var(--ease-premium);
+}
+
+.services-row [data-service-title],
+.services-row [data-service-arrow] {
+  transition:
+    color 360ms var(--ease-premium),
+    transform 360ms var(--ease-premium);
+}
+
+@media (hover: hover) {
+  .services-row:hover {
+    background-color: rgba(255, 255, 255, 0.035);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.055),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.035);
+  }
+  .services-row:hover [data-service-title],
+  .services-row:hover [data-service-arrow] {
+    color: var(--color-accent);
+  }
+  .services-row:hover [data-service-arrow] {
+    transform: translate3d(2px, -2px, 0);
+  }
+}
+
+.growth-trajectory-card {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 72% 48% at 26% 0%, rgba(255, 250, 242, 0.055), transparent 66%),
+    radial-gradient(ellipse 64% 56% at 84% 22%, rgba(91, 91, 214, 0.11), transparent 64%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.052), rgba(255, 255, 255, 0.018) 54%, rgba(91, 91, 214, 0.026)),
+    rgba(14, 14, 15, 0.72);
+  box-shadow:
+    0 24px 86px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+}
+
+.growth-trajectory-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.052), transparent),
+    radial-gradient(ellipse 60% 26% at 50% 100%, rgba(91, 91, 214, 0.07), transparent 68%);
+  opacity: 0.72;
+}
+
+.growth-trajectory-chart {
+  overflow: visible;
+}
+
+.growth-trajectory-line {
+  stroke-dasharray: 760;
+  stroke-dashoffset: 760;
+  filter: drop-shadow(0 0 10px rgba(123, 111, 237, 0.12));
+  animation: growth-line-draw 1800ms var(--ease-premium) forwards;
+}
+
+.growth-trajectory-area {
+  opacity: 0;
+  animation: growth-area-rise 1500ms var(--ease-premium) forwards;
+}
+
+.growth-trajectory-endpoint {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: growth-point-arrive 520ms var(--ease-premium) forwards;
+}
+
+@keyframes growth-line-draw {
+  from { stroke-dashoffset: 760; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes growth-area-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes growth-point-arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Growth Oura-style cards — hide horizontal scrollbar, smooth touch scroll */
+.growth-pillar-oura-track {
+  scrollbar-width: none;
+}
+.growth-pillar-oura-track::-webkit-scrollbar {
+  display: none;
 }
 
 /* Services section — label pulses gently toward accent purple */
@@ -320,29 +737,29 @@ html.light [data-theme="locked-dark"] span {
 :root {
   --ease-premium: cubic-bezier(0.25, 0.1, 0.25, 1);
   --ease-premium-in: cubic-bezier(0.22, 0.1, 0.25, 1);
-  --duration-hover: 620ms;
-  --duration-hover-out: 720ms;
+  --duration-hover: 360ms;
+  --duration-hover-out: 440ms;
 }
 
 .transition-colors {
   transition-property: color, background-color, border-color, fill, stroke;
   transition-timing-function: var(--ease-premium);
-  transition-duration: 480ms;
+  transition-duration: 360ms;
 }
 .transition-all {
   transition-property: all;
   transition-timing-function: var(--ease-premium);
-  transition-duration: 480ms;
+  transition-duration: 360ms;
 }
 .transition-opacity {
   transition-property: opacity;
   transition-timing-function: var(--ease-premium);
-  transition-duration: 480ms;
+  transition-duration: 360ms;
 }
 .transition-transform {
   transition-property: transform;
   transition-timing-function: var(--ease-premium);
-  transition-duration: 480ms;
+  transition-duration: 360ms;
 }
 
 /* ── 10. BUTTON SYSTEM ─────────────────────────────────────────
@@ -400,23 +817,32 @@ html.light [data-theme="locked-dark"] span {
     color            100ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
 }
 
-/* ── PRIMARY — accent fill wipe ───────────────────────── */
+/* ── PRIMARY — accent fill wipe + liquid glass idle (matches secondary chrome) ── */
 .c-btn--primary {
-  color: var(--color-contrast-fg);
-  border: 1px solid rgba(91, 91, 214, 0.38);
-  background-color: transparent;
+  /* Hair deeper than --color-accent for a restrained, premium fill */
+  --c-btn-primary-fill: color-mix(in srgb, var(--color-accent) 91%, black);
+
+  color: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--color-edge-strong);
+  background-color: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(18px) saturate(1.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
   background-image: linear-gradient(
     90deg,
-    var(--color-accent) 0%,
-    var(--color-accent) 50%,
-    var(--color-contrast) 50%,
-    var(--color-contrast) 100%
+    var(--c-btn-primary-fill) 0%,
+    var(--c-btn-primary-fill) 50%,
+    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0.05) 100%
   );
   background-size: 200% 100%;
   background-position: 100% 0;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.22),
+    0 0 0 1px color-mix(in srgb, var(--c-btn-primary-fill) 18%, transparent);
 }
 
-/* No shimmer on primary — keeps the accent fill clean */
+/* Primary keeps ::before off so label stays crisp over the gradient wipe */
 .c-btn--primary::before {
   display: none;
 }
@@ -426,19 +852,22 @@ html.light [data-theme="locked-dark"] span {
     background-position: 0% 0;
     color: rgba(255, 255, 255, 0.98);
     transform: translateY(-1px);
-    border-color: rgba(91, 91, 214, 0.92);
+    border-color: var(--c-btn-primary-fill);
+    /* Minimal top sheen; glow stays soft vs the slightly deepened fill */
     box-shadow:
-      0 0 0 1px rgba(91, 91, 214, 0.2),
-      0 12px 36px rgba(91, 91, 214, 0.22),
-      0 4px 12px rgba(0, 0, 0, 0.12);
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+      0 8px 28px var(--color-accent-glow),
+      0 2px 10px rgba(0, 0, 0, 0.18);
   }
 }
 
 .c-btn--primary:active {
   transform: translateY(0);
+  border-color: var(--c-btn-primary-fill);
   box-shadow:
-    0 0 0 1px rgba(91, 91, 214, 0.35),
-    0 4px 14px rgba(91, 91, 214, 0.14);
+    inset 0 2px 10px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
   background-position: 0% 0;
   color: rgba(255, 255, 255, 0.98);
 }
@@ -492,13 +921,6 @@ html.light [data-theme="locked-dark"] span {
   .c-btn--secondary:hover:not(:active)::before {
     opacity: 0.85;
   }
-  html.light .c-btn--secondary:hover:not(:active) {
-    background-color: var(--color-contrast);
-    color: var(--color-contrast-fg);
-  }
-  html.light .c-btn--secondary:hover:not(:active)::after {
-    opacity: 0;
-  }
 }
 
 .c-btn--secondary:active {
@@ -509,11 +931,6 @@ html.light [data-theme="locked-dark"] span {
 }
 .c-btn--secondary:active::after {
   transform: scaleX(0);
-}
-
-html.light .c-btn--secondary:active {
-  background-color: var(--color-contrast);
-  color: var(--color-contrast-fg);
 }
 
 /* Ghost — no fill layers; opacity/color only */
@@ -555,19 +972,12 @@ html.lenis { height: auto; }
   left: 0;
   z-index: 9999;
   display: none;
+  opacity: 0; /* hidden until first mousemove — prevents corner flash on load */
   height: 14px;
   width: 14px;
   border-radius: 9999px;
   background-color: #F5F5F5;
   mix-blend-mode: difference;
-}
-/* Light UI: difference + light fill vanishes on pale surfaces — dark core + soft ring */
-html.light .pointer {
-  background-color: rgba(10, 10, 10, 0.88);
-  mix-blend-mode: normal;
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.55),
-    0 0 14px rgba(91, 91, 214, 0.12);
 }
 @media (min-width: 1024px) {
   .pointer { display: block; }
@@ -580,7 +990,6 @@ html { scroll-behavior: auto; }
 body {
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   background: #0A0A0A;
-  /* Must use tokens: body.theme-dark + html.light .theme-dark resolve --text-primary */
   color: var(--text-primary);
   font-size: 16px;
   line-height: 1.6;
@@ -609,13 +1018,37 @@ body {
   font-weight: 500;
   border-radius: 8px;
   text-decoration: none;
-  transition: top 150ms ease;
+  transition: top 220ms var(--ease-premium);
 }
 .skip-link:focus { top: 16px; }
 
 /* ── Blog Body — Markdown Prose ──────────────────────────────
    Applied to .blog-body wrapping <ReactMarkdown> output.
    ─────────────────────────────────────────────────────────── */
+.blog-body h2 {
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+@media (min-width: 768px) {
+  .blog-body h2 {
+    margin-top: 4rem;
+    margin-bottom: 1.375rem;
+    font-size: 2.125rem;
+  }
+}
+@media (min-width: 1024px) {
+  .blog-body h2 { font-size: 2.5rem; }
+}
+
+.blog-body h2:first-child {
+  margin-top: 0;
+}
+
 .blog-body h3 {
   margin-top: 2.25rem;
   margin-bottom: 0.875rem;
@@ -755,38 +1188,6 @@ body {
   animation-delay: -11s, -9s;
 }
 
-/* Light theme: same indigo haze language as homepage — multiply tints pale hero surfaces */
-html.light .theme-dark .hero-accent-haze__blob {
-  mix-blend-mode: multiply;
-  opacity: 0.95;
-}
-
-html.light .theme-dark .hero-accent-haze__blob--a {
-  background: radial-gradient(
-    ellipse 75% 65% at 45% 45%,
-    rgba(91, 91, 214, 0.14) 0%,
-    rgba(91, 91, 214, 0.052) 42%,
-    transparent 70%
-  );
-}
-
-html.light .theme-dark .hero-accent-haze__blob--b {
-  background: radial-gradient(
-    ellipse 70% 72% at 55% 48%,
-    rgba(123, 111, 237, 0.11) 0%,
-    rgba(91, 91, 214, 0.048) 48%,
-    transparent 72%
-  );
-}
-
-html.light .theme-dark .hero-accent-haze__blob--c {
-  background: radial-gradient(
-    ellipse 68% 60% at 50% 55%,
-    rgba(91, 91, 214, 0.095) 0%,
-    transparent 68%
-  );
-}
-
 @keyframes hero-haze-drift-a {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
   40% { transform: translate3d(2.8%, -2.2%, 0) scale(1.06); }
@@ -826,13 +1227,21 @@ html.light .theme-dark .hero-accent-haze__blob--c {
     opacity: 0.575;
     transform: none;
   }
-  html.light .theme-dark .hero-accent-haze__blob {
-    opacity: 0.62;
-  }
 }
 
-/* ── Homepage hero atmosphere — grid + haze + mouse parallax (see HomeHeroAtmosphere) ─ */
-.home-hero-atmosphere {
+/* ══════════════════════════════════════════════════════════════════
+   PAGE HERO ATMOSPHERE  (hero-caustic-atm*)
+   Build · About · Growth · Contact — canvas-rendered caustic light.
+
+   Same rendering architecture as the homepage (hp-atm) but each page
+   passes a unique CausticConfig for subtly different palette/shapes.
+
+   Two child layers per section:
+     hero-caustic-atm__caustic — canvas element (1/4 resolution)
+     hero-caustic-atm__grain   — SVG feTurbulence film grain overlay
+   ══════════════════════════════════════════════════════════════════ */
+
+.hero-caustic-atm {
   pointer-events: none;
   position: absolute;
   inset: 0;
@@ -840,213 +1249,73 @@ html.light .theme-dark .hero-accent-haze__blob--c {
   overflow: hidden;
 }
 
-/* Rivor-inspired accent grid: structure + color presence without competing with copy */
-.home-hero-atmosphere__grid {
+.hero-caustic-atm__caustic {
   position: absolute;
   inset: 0;
-  /* Restored pre-tuning rhythm (subtle architectural field on #0A0A0A) */
-  opacity: 0.12;
-  background-image:
-    linear-gradient(rgba(91, 91, 214, 0.53) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(91, 91, 214, 0.53) 1px, transparent 1px);
-  background-size: 56px 56px;
-  background-position: center center;
-  mask-image: radial-gradient(
-    ellipse 88% 78% at 50% 36%,
-    rgba(0, 0, 0, 0.575) 0%,
-    rgba(0, 0, 0, 0.207) 52%,
-    transparent 86%
-  );
-  -webkit-mask-image: radial-gradient(
-    ellipse 88% 78% at 50% 36%,
-    rgba(0, 0, 0, 0.575) 0%,
-    rgba(0, 0, 0, 0.207) 52%,
-    transparent 86%
-  );
-}
-
-/* Light: same 56px grid + same mask falloff; line alpha / layer opacity tuned for #F5F5F7 */
-html.light .theme-dark .home-hero-atmosphere__grid {
-  opacity: 0.145;
-  background-image:
-    linear-gradient(rgba(91, 91, 214, 0.463) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(91, 91, 214, 0.463) 1px, transparent 1px);
-  background-size: 56px 56px;
-  background-position: center center;
-  mask-image: radial-gradient(
-    ellipse 88% 78% at 50% 36%,
-    rgba(0, 0, 0, 0.575) 0%,
-    rgba(0, 0, 0, 0.207) 52%,
-    transparent 86%
-  );
-  -webkit-mask-image: radial-gradient(
-    ellipse 88% 78% at 50% 36%,
-    rgba(0, 0, 0, 0.575) 0%,
-    rgba(0, 0, 0, 0.207) 52%,
-    transparent 86%
-  );
-}
-
-/* Parallax wrapper: x/y driven by GSAP.quickTo — extends past hero to hide blur edges */
-.home-hero-atmosphere__parallax {
-  position: absolute;
-  inset: -12%;
-  will-change: transform;
-  backface-visibility: hidden;
-}
-
-html.light .theme-dark .home-hero-atmosphere__parallax {
-  opacity: 0.94;
-}
-
-/*
-  Dark bg (#0A0A0A): use screen (soft-light was nearly invisible on black).
-  Light hero: multiply + softer gradients (see block below).
-*/
-.home-hero-atmosphere__parallax-inner {
-  position: absolute;
-  inset: -6%;
-  will-change: transform, opacity;
-}
-
-.home-hero-atmosphere__blob {
-  position: absolute;
-  border-radius: 50%;
-  will-change: transform, filter;
-  /* --haze-hue animated by GSAP for very slight indigo drift */
-  --haze-hue: 0deg;
-  filter: blur(72px) hue-rotate(var(--haze-hue));
-  -webkit-filter: blur(72px) hue-rotate(var(--haze-hue));
-  mix-blend-mode: screen;
+  width: 100%;
+  height: 100%;
+  image-rendering: auto;
+  filter: blur(0.5px);
+  -webkit-filter: blur(0.5px);
   opacity: 1;
+  mix-blend-mode: screen;
 }
 
-.home-hero-atmosphere__blob--a {
-  width: min(74vw, 700px);
-  height: min(50vw, 480px);
-  top: -14%;
-  left: -20%;
-  background:
-    radial-gradient(
-      ellipse 78% 68% at 42% 42%,
-      rgba(91, 91, 214, 0.611) 0%,
-      rgba(91, 91, 214, 0.233) 42%,
-      rgba(91, 91, 214, 0.058) 62%,
-      transparent 78%
-    ),
-    radial-gradient(
-      ellipse 52% 48% at 64% 58%,
-      rgba(123, 111, 237, 0.407) 0%,
-      rgba(123, 111, 237, 0.117) 55%,
-      transparent 72%
-    );
-  box-shadow: 0 0 128px 60px rgba(91, 91, 214, 0.175);
+.hero-caustic-atm__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.028;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
 }
 
-.home-hero-atmosphere__blob--b {
-  width: min(60vw, 540px);
-  height: min(54vw, 460px);
-  top: 6%;
-  right: -24%;
-  background:
-    radial-gradient(
-      ellipse 72% 74% at 52% 46%,
-      rgba(123, 111, 237, 0.465) 0%,
-      rgba(91, 91, 214, 0.204) 48%,
-      transparent 76%
-    ),
-    radial-gradient(
-      ellipse 45% 42% at 30% 62%,
-      rgba(91, 91, 214, 0.32) 0%,
-      transparent 72%
-    );
-  box-shadow: 0 0 118px 54px rgba(123, 111, 237, 0.145);
+/* ══════════════════════════════════════════════════════════════════
+   HOMEPAGE HERO ATMOSPHERE  (hp-atm*)
+   Used ONLY on the homepage (/).
+
+   Canvas-rendered luminous caustic light field — light refracting
+   through textured glass. Warm amber → cream → cool indigo mapped
+   across the viewport. Mouse proximity gently brightens the field.
+
+   Two child layers:
+     hp-atm__caustic — the canvas element (rendered at 1/5 resolution)
+     hp-atm__grain   — SVG feTurbulence film grain overlay
+   ══════════════════════════════════════════════════════════════════ */
+
+.hp-atm {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
 }
 
-.home-hero-atmosphere__blob--c {
-  width: min(50vw, 440px);
-  height: min(40vw, 340px);
-  bottom: -8%;
-  left: 16%;
-  background:
-    radial-gradient(
-      ellipse 70% 62% at 48% 52%,
-      rgba(91, 91, 214, 0.524) 0%,
-      rgba(91, 91, 214, 0.175) 46%,
-      transparent 74%
-    ),
-    radial-gradient(
-      ellipse 38% 36% at 72% 38%,
-      rgba(123, 111, 237, 0.292) 0%,
-      transparent 68%
-    );
-  box-shadow: 0 0 108px 48px rgba(91, 91, 214, 0.132);
+/* Canvas: rendered at native DPR — minimal blur to keep grid lines
+   sharp while softening just enough for a glass-like glow. */
+.hp-atm__caustic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: auto;
+  filter: blur(0.5px);
+  -webkit-filter: blur(0.5px);
+  opacity: 1;
+  mix-blend-mode: screen;
 }
 
-/* Light-mode hero: multiply indigo haze — stronger field, foreground stays isolated above */
-html.light .theme-dark .home-hero-atmosphere__blob {
-  mix-blend-mode: multiply;
-  opacity: 0.78;
-}
-
-html.light .theme-dark .home-hero-atmosphere__blob--a {
-  background:
-    radial-gradient(
-      ellipse 78% 68% at 42% 42%,
-      rgba(91, 91, 214, 0.3) 0%,
-      rgba(91, 91, 214, 0.13) 45%,
-      transparent 78%
-    ),
-    radial-gradient(
-      ellipse 52% 48% at 64% 58%,
-      rgba(123, 111, 237, 0.22) 0%,
-      transparent 72%
-    );
-  box-shadow: 0 0 100px 50px rgba(91, 91, 214, 0.1);
-}
-
-html.light .theme-dark .home-hero-atmosphere__blob--b {
-  background:
-    radial-gradient(
-      ellipse 72% 74% at 52% 46%,
-      rgba(123, 111, 237, 0.26) 0%,
-      rgba(91, 91, 214, 0.13) 50%,
-      transparent 76%
-    ),
-    radial-gradient(
-      ellipse 45% 42% at 30% 62%,
-      rgba(91, 91, 214, 0.18) 0%,
-      transparent 72%
-    );
-  box-shadow: 0 0 92px 46px rgba(123, 111, 237, 0.078);
-}
-
-html.light .theme-dark .home-hero-atmosphere__blob--c {
-  background:
-    radial-gradient(
-      ellipse 70% 62% at 48% 52%,
-      rgba(91, 91, 214, 0.26) 0%,
-      rgba(91, 91, 214, 0.11) 48%,
-      transparent 74%
-    ),
-    radial-gradient(
-      ellipse 38% 36% at 72% 38%,
-      rgba(123, 111, 237, 0.17) 0%,
-      transparent 68%
-    );
-  box-shadow: 0 0 88px 42px rgba(91, 91, 214, 0.078);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-hero-atmosphere__parallax {
-    transform: none !important;
-  }
-  .home-hero-atmosphere__blob {
-    opacity: 0.8;
-  }
-  html.light .theme-dark .home-hero-atmosphere__blob {
-    opacity: 0.6;
-  }
+/* Film grain: SVG feTurbulence tiling noise for physical texture.
+   Overlay blend at ultra-low opacity — felt, not seen. */
+.hp-atm__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.028;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
 }
 
 /* ── Mobile nav (Rivor-inspired: GSAP timeline + pseudo hamburger) ───────── */
@@ -1077,10 +1346,6 @@ html.light .theme-dark .home-hero-atmosphere__blob--c {
 }
 .mobile-nav-trigger::after {
   bottom: 22px;
-}
-html.light .mobile-nav-trigger::before,
-html.light .mobile-nav-trigger::after {
-  background: rgba(10, 10, 10, 0.88);
 }
 @media (hover: hover) {
   .mobile-nav-close--rivor:hover .mobile-nav-close__icon {
@@ -1130,19 +1395,8 @@ html.light .mobile-nav-trigger::after {
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
 }
-html.light .mobile-nav-backdrop {
-  background: rgba(245, 245, 247, 0.92);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-}
-
-/* Open menu: dedicated full-screen layer — solid near-black, no blur, same in light/dark site theme */
+/* Open menu: dedicated full-screen layer — solid near-black, no blur */
 .mobile-nav-backdrop--layer {
-  background: #0a0a0a;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-html.light .mobile-nav-backdrop--layer {
   background: #0a0a0a;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -1235,19 +1489,96 @@ html.light .mobile-nav-backdrop--layer {
   }
 }
 
+.results-card-media {
+  --results-image-base-opacity: 0.132;  /* +10% from 0.12 */
+  --results-image-color-opacity: 0.264; /* +10% from 0.24 */
+  --results-image-mid-opacity: 0.176;   /* +10% from 0.16 */
+}
+
+.results-card-media--oura {
+  --results-image-base-opacity: 0.144;  /* +20% from 0.12 */
+  --results-image-color-opacity: 0.288; /* +20% from 0.24 */
+  --results-image-mid-opacity: 0.192;   /* +20% from 0.16 */
+}
+
+.results-card-image-base {
+  opacity: var(--results-image-base-opacity);
+}
+
+.results-card-image-reveal {
+  clip-path: inset(0 100% 0 0 round 1.75rem);
+  animation: results-image-reveal 1800ms var(--ease-premium) 160ms forwards;
+  transition:
+    transform 1200ms var(--ease-premium),
+    opacity 700ms var(--ease-premium);
+}
+
+.results-timer-bar {
+  width: 100%;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(91, 91, 214, 0.62),
+      rgba(180, 210, 252, 0.82),
+      rgba(255, 250, 242, 0.58)
+    );
+  box-shadow:
+    0 0 18px rgba(91, 91, 214, 0.22),
+    0 0 28px rgba(180, 210, 252, 0.12);
+  transform: scaleX(0);
+  animation: results-timer-fill 10000ms linear forwards;
+}
+
+@keyframes results-image-reveal {
+  0% {
+    clip-path: inset(0 100% 0 0 round 1.75rem);
+    opacity: 0;
+    transform: scale(1.02);
+  }
+  42% {
+    opacity: var(--results-image-mid-opacity);
+  }
+  100% {
+    clip-path: inset(0 0 0 0 round 1.75rem);
+    opacity: var(--results-image-color-opacity);
+    transform: scale(1.05);
+  }
+}
+
+@keyframes results-timer-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .c-btn,
   .c-btn--primary,
   .c-btn--secondary::after,
   .blog-card-media,
-  .blog-row-card {
+  .blog-row-card,
+  .results-card-image-reveal,
+  .results-timer-bar,
+  .growth-trajectory-line,
+  .growth-trajectory-area,
+  .growth-trajectory-endpoint {
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
   @media (hover: hover) {
     .group:hover .blog-card-media {
       transform: none;
     }
   }
+}
+
+/* ── Grid overlay — hardcoded colors to bypass @theme inline baking ── */
+/* Spaced layout guides only — intentionally quiet, never graph-paper density */
+.grid-overlay__cols {
+  border-left: 1px solid rgba(255, 255, 255, 0.022);
+  border-right: 1px solid rgba(255, 255, 255, 0.022);
+}
+.grid-overlay__line {
+  border-right: 1px solid rgba(255, 255, 255, 0.022);
 }
 
 /* Marquee fade-out mask */

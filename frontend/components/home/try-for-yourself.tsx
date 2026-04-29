@@ -2,10 +2,10 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 
 const FEATURES = [
-  "AI-assisted market and website review",
-  "Senior strategy recommendation with a clear roadmap",
-  "Demo direction grounded in performance and scalability",
-  "Side-by-side view against the current experience",
+  "AI-assisted website and market review",
+  "Senior strategy recommendation with clear roadmap",
+  "Performance-grounded demo direction",
+  "Side-by-side comparison against your current site",
 ];
 
 function PerformanceComparison() {
@@ -101,20 +101,15 @@ export function TryForYourself() {
               </h2>
             </Reveal>
             <Reveal delay={60}>
-              <p className="mt-5 text-[18px] md:text-[20px] leading-[1.55] text-text-secondary">
-                10-minute discovery. Then we&apos;ll build the right comparison.
-              </p>
-            </Reveal>
-            <Reveal delay={100}>
-              <p className="mt-4 text-[16px] leading-[1.6] text-text-secondary max-w-[480px]">
+              <p className="mt-5 text-[18px] md:text-[20px] leading-[1.55] text-text-secondary max-w-[480px]">
                 We review your current site, surface the highest-impact gaps,
-                and show what a stronger foundation could look like.
+                and show what a stronger foundation looks like.
               </p>
             </Reveal>
             <Reveal delay={140}>
               <div className="mt-8">
-                <Button variant="primary" size="lg" href="#demo">
-                  Build Demo Site
+                <Button variant="primary" size="lg" href="/contact">
+                  Get Your Free Audit
                 </Button>
               </div>
             </Reveal>

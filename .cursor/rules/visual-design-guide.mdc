@@ -1,0 +1,16 @@
+---
+description: Keep docs/VISUAL_DESIGN_GUIDE.md in sync when changing visual design tokens or glass patterns
+globs: frontend/app/globals.css,frontend/app/layout.tsx,frontend/components/**/*.tsx
+alwaysApply: false
+---
+
+# Visual design guide maintenance
+
+When editing **colors, typography loading, glass/backdrop treatments, hero atmospheres, border tokens, accent usage, or global motion baselines** in the files matched by this rule’s globs:
+
+1. **Update** `docs/VISUAL_DESIGN_GUIDE.md` in the same change.
+2. Include **hex codes** for any new or changed solid accents and named **rgba** recipes for glass (reference the CSS).
+3. If **champagne / straw / indigo** language shifts (hero rims, `.process-glass-card`, `.hp-glass`, `.method-glass`, `.footer-glass`), update sections **4** and **5** of the guide.
+4. Append a short row to **section 8 (Changelog)** in the guide.
+
+The guide is the **creative-director-facing** summary; `frontend/app/globals.css` remains the **source of truth** for implementation.

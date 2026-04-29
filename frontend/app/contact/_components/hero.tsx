@@ -1,14 +1,14 @@
-import { HeroAccentHaze } from "@/components/ui/hero-accent-haze";
+import { HomeHeroAtmosphere } from "@/components/home/home-hero-atmosphere";
 import { Reveal } from "@/components/ui/reveal";
 
 export function ContactHero() {
   return (
     <section
       aria-label="Contact — Introduction"
-      className="theme-dark relative overflow-hidden pt-40 pb-16 md:pt-52 md:pb-20"
+      className="home-hero-section theme-dark relative overflow-hidden bg-dark pt-40 pb-16 md:pt-52 md:pb-20"
     >
-      <HeroAccentHaze />
-      <div className="relative z-10 mx-auto max-w-[1120px] px-6 lg:px-8">
+      <HomeHeroAtmosphere variant="contact" />
+      <div className="home-hero-foreground relative z-10 mx-auto max-w-[1120px] px-6 lg:px-8">
         <Reveal>
           <div className="inline-flex items-center gap-2 rounded-full border border-edge px-4 py-1.5 mb-8">
             <span className="block w-1.5 h-1.5 rounded-full bg-accent" />

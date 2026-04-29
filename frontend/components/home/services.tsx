@@ -7,21 +7,21 @@ const SERVICES = [
     number: "01",
     title: "Strategy",
     description:
-      "We learn your business and map the highest-impact opportunities across visibility, conversion, and infrastructure.",
+      "Map the highest-impact opportunities across visibility, conversion, and infrastructure.",
     href: "/build",
   },
   {
     number: "02",
     title: "Build",
     description:
-      "Performance-first websites and systems designed to rank, convert, and scale — shipped faster.",
+      "Performance-first websites and systems designed to rank, convert, and scale.",
     href: "/build",
   },
   {
     number: "03",
     title: "Growth",
     description:
-      "Compounding systems for discovery, conversion, and measurable outcomes over time.",
+      "Compounding systems for discovery, conversion, and measurable performance.",
     href: "/growth",
   },
 ];
@@ -58,25 +58,7 @@ export function Services() {
             <Reveal key={service.title} delay={i * 60}>
               <a
                 href={service.href}
-                className="group grid grid-cols-12 gap-4 md:gap-6 py-10 md:py-12 items-start -mx-4 px-4 rounded-lg"
-                style={{ transition: `background-color 580ms ${APPLE}` }}
-                onMouseEnter={(e) => {
-                  const row = e.currentTarget as HTMLElement;
-                  row.style.backgroundColor = "var(--color-surface)";
-                  // Drive title and arrow to accent via JS — beats any CSS specificity
-                  const title = row.querySelector<HTMLElement>("[data-service-title]");
-                  const arrow = row.querySelector<HTMLElement>("[data-service-arrow]");
-                  if (title) title.style.color = "var(--color-accent)";
-                  if (arrow) arrow.style.color = "var(--color-accent)";
-                }}
-                onMouseLeave={(e) => {
-                  const row = e.currentTarget as HTMLElement;
-                  row.style.backgroundColor = "transparent";
-                  const title = row.querySelector<HTMLElement>("[data-service-title]");
-                  const arrow = row.querySelector<HTMLElement>("[data-service-arrow]");
-                  if (title) title.style.color = "var(--text-primary)";
-                  if (arrow) arrow.style.color = "var(--text-tertiary)";
-                }}
+                className="services-row group grid min-h-[112px] grid-cols-12 items-start gap-4 rounded-2xl px-4 py-10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:-mx-4 md:gap-6 md:py-12"
               >
                 {/* Step number */}
                 <div className="col-span-2 md:col-span-1">
@@ -90,7 +72,6 @@ export function Services() {
                   <h3
                     data-service-title
                     className="text-[28px] md:text-[36px] font-semibold tracking-tight leading-[1.1] text-text-primary"
-                    style={{ transition: `color 580ms ${APPLE}` }}
                   >
                     {service.title}
                   </h3>
@@ -107,7 +88,6 @@ export function Services() {
                 <div
                   data-service-arrow
                   className="col-span-2 md:col-span-1 flex justify-end pt-1 text-text-tertiary"
-                  style={{ transition: `color 580ms ${APPLE}` }}
                 >
                   <ArrowIcon />
                 </div>
@@ -139,13 +119,7 @@ export function Services() {
                 className="inline-flex items-center gap-2.5 font-medium text-text-secondary shrink-0 self-center hover:text-accent"
                 style={{
                   fontSize: "17px",
-                  transition: `color 580ms ${APPLE}`,
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.color = "var(--color-accent)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.color = "var(--text-secondary)";
+                  transition: `color 360ms ${APPLE}, transform 360ms ${APPLE}`,
                 }}
               >
                 Connect

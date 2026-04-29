@@ -241,13 +241,10 @@ export function MobileNav({ links }: MobileNavProps) {
         >
           <Link
             href="/"
-            className="mobile-nav-panel__brand flex items-center gap-2.5 rounded text-white"
+            className="mobile-nav-panel__brand flex items-center rounded text-white"
             onClick={closeMenu}
             aria-label="Rebase — home"
           >
-            <svg width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden>
-              <path d="M10 2L18 18H2L10 2Z" fill="currentColor" />
-            </svg>
             <span className="text-[16px] font-bold tracking-[0.06em] text-white">
               REBASE
             </span>

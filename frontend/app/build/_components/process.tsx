@@ -9,28 +9,28 @@ const STEPS = [
     title: "Discovery",
     duration: "Week 1",
     description:
-      "We audit your current site, review analytics, map technical debt, and identify the highest-impact opportunities across performance, search, and AI readiness.",
+      "Audit your current site, map technical debt, and identify the highest-impact performance and search opportunities.",
   },
   {
     number: "02",
     title: "Architecture",
     duration: "Week 2",
     description:
-      "We define the information architecture, content model, page structure, and technical stack — designed for speed, maintainability, and compounding SEO value.",
+      "Define information architecture, content model, and technical stack — designed for speed and compounding SEO value.",
   },
   {
     number: "03",
     title: "Build",
     duration: "Weeks 3–6",
     description:
-      "Development sprints with weekly reviews. Performance-first engineering with real-time Lighthouse and AI discoverability checks at every milestone.",
+      "Development sprints with weekly reviews. Real-time Lighthouse and AI discoverability checks at every milestone.",
   },
   {
     number: "04",
     title: "Launch & Optimize",
     duration: "Week 7+",
     description:
-      "Staged rollout, 301 redirect mapping, search console verification, and a 30-day performance review to ensure everything compounds as expected.",
+      "Staged rollout, redirect mapping, search console verification, and a 30-day performance review.",
   },
 ];
 
@@ -70,7 +70,7 @@ export function BuildProcess() {
             <Reveal key={step.title} delay={120 + i * 80}>
               <div
                 className={cn(
-                  "group relative rounded-2xl border border-edge bg-surface p-6 md:p-7 flex flex-col h-full",
+                  "group relative rounded-2xl border border-edge-resolved bg-surface-resolved p-6 md:p-7 flex flex-col h-full",
                   "hover:-translate-y-1 hover:border-[rgba(91,91,214,0.28)]",
                   "hover:shadow-[0_8px_40px_rgba(91,91,214,0.09)]"
                 )}
@@ -82,7 +82,7 @@ export function BuildProcess() {
                   <span className="font-mono text-[13px] text-accent">
                     {step.number}
                   </span>
-                  <span className="text-[12px] font-medium tracking-[0.04em] text-text-tertiary rounded-full border border-edge px-3 py-1">
+                  <span className="text-[12px] font-medium tracking-[0.04em] text-text-tertiary rounded-full border border-edge-resolved px-3 py-1">
                     {step.duration}
                   </span>
                 </div>

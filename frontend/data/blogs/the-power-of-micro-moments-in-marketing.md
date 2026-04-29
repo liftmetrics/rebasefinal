@@ -6,7 +6,7 @@ description: 'Learn how to capitalize on micro-moments to drive consumer engagem
 date: 'April 24, 2025'
 ---
 
-### Get to Know the Project – Overview & Highlights
+## Overview and Key Highlights
 
 Micro-moments—brief, intent-driven interactions—are reshaping consumer behavior. This project explores how brands can leverage these moments for maximum impact.
 
@@ -17,7 +17,7 @@ Key highlights include:
 - The rise of **visual search** as a micro-moment tool.
 - The impact of **voice search** on micro-moment strategies.
 
-### Building Strategies for the Future
+## Building Strategies for the Future
 
 To succeed in micro-moment marketing, consider:
 
@@ -27,7 +27,7 @@ To succeed in micro-moment marketing, consider:
 
 ![Blog-details images](/images/services/services-details-img.png)
 
-### Overcoming Obstacles
+## Overcoming Obstacles
 
 Challenges in micro-moment marketing include:
 
