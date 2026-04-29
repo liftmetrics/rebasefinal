@@ -4,12 +4,14 @@
 
 | Setting | Value |
 |--------|--------|
-| **Root Directory** | `frontend` |
-| **Install Command override** | **Off** → `npm install` |
-| **Build Command override** | **Off** → `npm run build` |
+| **Root Directory** | `frontend` preferred; repo root also supported |
+| **Install Command override** | **Off** → `npm install` if Root Directory is `frontend`; root fallback uses `npm install --prefix frontend` |
+| **Build Command override** | **Off** → `npm run build` if Root Directory is `frontend`; root fallback uses `npm run build --prefix frontend` |
 | **Framework** | Next.js |
 
-**`frontend/vercel.json`** sets `"installCommand": "npm install"` and `"buildCommand": "npm run build"` (no `--prefix`). If the deploy log still shows `npm install --prefix frontend`, the **Vercel dashboard** is overriding this — see **`VERCEL-DASHBOARD-FIX.md`**.
+**`frontend/vercel.json`** sets `"installCommand": "npm install"` and `"buildCommand": "npm run build"` for the preferred Root Directory `frontend` setup.
+
+**`vercel.json`** at the repo root is a fallback for projects connected with the repo root as Root Directory. It installs and builds with `--prefix frontend` and outputs `frontend/.next`.
 
 ## `frontend/frontend/package.json` / exit 254
 
@@ -25,7 +27,7 @@
 rg "prefix frontend" --glob '!node_modules'
 ```
 
-Only root **`package.json`** local scripts and these docs should mention `--prefix frontend`; **`frontend/vercel.json`** must not.
+Only root **`package.json`** local scripts, root **`vercel.json`**, and these docs should mention `--prefix frontend`; **`frontend/vercel.json`** must not.
 
 Root **`package.json`** `--prefix frontend` appears only in **local** scripts (`npm run build --prefix frontend`); Vercel does not use those unless you wrongly point Build Command at them.
 
