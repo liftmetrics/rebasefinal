@@ -5,13 +5,13 @@
 | Setting | Value |
 |--------|--------|
 | **Root Directory** | `frontend` preferred; repo root also supported |
-| **Install Command override** | **Off** → `npm install` if Root Directory is `frontend`; root fallback uses `npm install --prefix frontend` |
+| **Install Command override** | **Off** → `npm install` if Root Directory is `frontend`; root fallback uses `npm install && npm install --prefix frontend` |
 | **Build Command override** | **Off** → `npm run build` if Root Directory is `frontend`; root fallback uses `npm run build --prefix frontend` |
 | **Framework** | Next.js |
 
 **`frontend/vercel.json`** sets `"installCommand": "npm install"` and `"buildCommand": "npm run build"` for the preferred Root Directory `frontend` setup.
 
-**`vercel.json`** at the repo root is a fallback for projects connected with the repo root as Root Directory. It installs and builds with `--prefix frontend` and outputs `frontend/.next`.
+**`vercel.json`** at the repo root is a fallback for projects connected with the repo root as Root Directory. It installs root dependencies first so Vercel can detect the Next.js framework, then installs and builds `frontend` with `--prefix frontend` and outputs `frontend/.next`.
 
 ## `frontend/frontend/package.json` / exit 254
 
