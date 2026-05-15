@@ -22,14 +22,16 @@ export function Hero() {
 
         <Reveal delay={40}>
           <h1 className="max-w-[900px] text-[clamp(2.75rem,14vw,4.4rem)] font-bold leading-[1.02] tracking-tight text-text-primary md:text-[72px] md:leading-[0.96] lg:text-[82px]">
-            AI-native performance that scales revenue.
+            Get the AI Advantage <br />
+            <span className="font-normal">in Your Business</span>
           </h1>
         </Reveal>
 
         <Reveal delay={100}>
-          <p className="mt-6 max-w-[580px] text-[18px] leading-[1.6] text-text-secondary md:mt-7 md:text-[22px] md:leading-[1.5]">
-            Win AI search. Own more mindshare. Build a faster, stronger
-            foundation for growth.
+          <p className="mt-6 max-w-[720px] text-[18px] leading-[1.6] text-text-secondary md:mt-7 md:text-[22px] md:leading-[1.5]">
+            Expert strategy, websites, custom apps, and AI growth systems that
+            help your business rank in AI search, attract better leads, and
+            scale growth.
           </p>
         </Reveal>
 

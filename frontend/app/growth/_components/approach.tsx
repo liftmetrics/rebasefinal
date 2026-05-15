@@ -95,7 +95,7 @@ export function GrowthApproach() {
             <Reveal delay={120}>
               <p className="mt-5 text-[17px] md:text-[19px] leading-[1.55] text-text-secondary max-w-[480px]">
                 Campaigns stop when you stop paying. We build systems that
-                get stronger every month — reducing ad dependency over time.
+                get stronger every month, reducing ad dependency over time.
               </p>
             </Reveal>
 

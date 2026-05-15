@@ -19,9 +19,9 @@ const CONTACT_DETAILS = [
 ];
 
 const QUICK_LINKS = [
-  { label: "Build — Websites & Systems", href: "/build" },
-  { label: "Growth — Discovery & Conversion", href: "/growth" },
-  { label: "Blog — Insights & Strategy", href: "/blog" },
+  { label: "Build: Websites & Systems", href: "/build" },
+  { label: "Growth: Discovery & Conversion", href: "/growth" },
+  { label: "Blog: Insights & Strategy", href: "/blog" },
 ];
 
 const EASE = "cubic-bezier(0.25, 0.1, 0.25, 1)";

@@ -58,7 +58,7 @@ export function Footer() {
             <Link
               href="/"
               className="inline-flex items-center rounded"
-              aria-label="Rebase — home"
+              aria-label="Rebase home"
               style={{ color: C.primary }}
             >
               <span className="text-[14px] font-bold tracking-[0.04em]" style={{ color: C.primary }}>

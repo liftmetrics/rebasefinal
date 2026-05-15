@@ -36,18 +36,18 @@ export default function PrivacyPage() {
       <p>We may collect the following categories of information:</p>
       <ul>
         <li>
-          <strong>Information you provide</strong> — such as your name, email
+          <strong>Information you provide</strong>, such as your name, email
           address, company name, phone number, and message content when you
           contact us, subscribe to updates, or submit forms on the Site.
         </li>
         <li>
-          <strong>Automatically collected data</strong> — such as IP address,
+          <strong>Automatically collected data</strong>, such as IP address,
           browser type, device identifiers, general location (e.g., region),
           pages viewed, referring/exit pages, and timestamps. This may include
           data collected through cookies and similar technologies.
         </li>
         <li>
-          <strong>Information from third parties</strong> — where permitted by
+          <strong>Information from third parties</strong>, where permitted by
           law, we may receive information from analytics providers, advertising
           partners, or other service providers.
         </li>

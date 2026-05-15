@@ -5,7 +5,7 @@ import { Reveal } from "@/components/ui/reveal";
 export function BuildHero() {
   return (
     <section
-      aria-label="Build — Introduction"
+      aria-label="Build Introduction"
       className="home-hero-section theme-dark relative overflow-hidden bg-dark pt-40 pb-24 md:pt-52 md:pb-36"
     >
       <BuildHeroAtmosphere />

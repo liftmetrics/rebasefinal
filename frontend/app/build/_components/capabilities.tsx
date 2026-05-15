@@ -8,7 +8,7 @@ const CAPABILITIES = [
     number: "01",
     title: "Website Architecture",
     description:
-      "Custom-built on Next.js — structured for performance, SEO, and AI discoverability from day one.",
+      "Custom-built on Next.js and structured for performance, SEO, and AI discoverability from day one.",
     details: [
       "Server-side rendering & static generation",
       "Semantic HTML and structured data",

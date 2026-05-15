@@ -31,7 +31,7 @@ export const GROWTH_PILLAR_CARDS: GrowthPillarCardData[] = [
     id: "assets",
     label: "BUILD ASSETS",
     headline: "Build the foundation for growth",
-    hook: "Websites and systems engineered for performance — structured for search, conversion, and long-term scale.",
+    hook: "Websites and systems engineered for performance, structured for search, conversion, and long-term scale.",
     supportLabel: "What's included",
     supportPoints: [
       {
@@ -48,7 +48,7 @@ export const GROWTH_PILLAR_CARDS: GrowthPillarCardData[] = [
       },
     ],
     proofLine:
-      "Same performance standards across every build — fast, accessible, maintainable.",
+      "Same performance standards across every build: fast, accessible, maintainable.",
     atmosphere:
       "radial-gradient(ellipse 65% 38% at 42% 0%, rgba(228,212,188,0.07) 0%, transparent 44%), radial-gradient(ellipse 90% 65% at 10% 55%, rgba(22,16,58,0.72) 0%, transparent 58%), radial-gradient(ellipse 55% 48% at 92% 88%, rgba(18,38,82,0.28) 0%, transparent 48%), linear-gradient(178deg, #0c0b15 0%, #080710 55%, #050408 100%)",
   },
@@ -56,7 +56,7 @@ export const GROWTH_PILLAR_CARDS: GrowthPillarCardData[] = [
     id: "content",
     label: "CONTENT ENGINE",
     headline: "Turn strategy into consistent output",
-    hook: "Capture your positioning and expertise. Use AI to produce aligned content at scale — without losing your voice.",
+    hook: "Capture your positioning and expertise. Use AI to produce aligned content at scale without losing your voice.",
     supportLabel: "How it works",
     supportPoints: [
       {
@@ -74,7 +74,7 @@ export const GROWTH_PILLAR_CARDS: GrowthPillarCardData[] = [
       },
     ],
     proofLine:
-      "Built for search and AI answer engines — structured so you get cited, not paraphrased.",
+      "Built for search and AI answer engines, structured so you get cited, not paraphrased.",
     atmosphere:
       "radial-gradient(ellipse 58% 42% at 62% 4%, rgba(215,192,158,0.055) 0%, transparent 46%), radial-gradient(ellipse 85% 60% at 8% 38%, rgba(28,18,68,0.68) 0%, transparent 55%), radial-gradient(ellipse 60% 52% at 88% 82%, rgba(14,32,72,0.26) 0%, transparent 50%), linear-gradient(192deg, #0b0a14 0%, #07060f 52%, #040407 100%)",
   },
@@ -108,7 +108,7 @@ export const GROWTH_PILLAR_CARDS: GrowthPillarCardData[] = [
     id: "paid",
     label: "PAID ADS",
     headline: "Scale what already works",
-    hook: "Focus on high-intent audiences. Reduce wasted spend. Use paid to amplify your system — not replace it.",
+    hook: "Focus on high-intent audiences. Reduce wasted spend. Use paid to amplify your system, not replace it.",
     supportLabel: "What you get",
     supportPoints: [
       {
@@ -123,7 +123,7 @@ export const GROWTH_PILLAR_CARDS: GrowthPillarCardData[] = [
       },
       {
         label: "Revenue-linked reporting",
-        detail: "Spend tied to pipeline — not vanity metrics in a dashboard.",
+        detail: "Spend tied to pipeline, not vanity metrics in a dashboard.",
       },
     ],
     proofLine:

@@ -10,7 +10,7 @@ faq:
   - question: "What video formats work best for marketing?"
     answer: "Short-form videos (under 60 seconds) drive the highest engagement on platforms like TikTok and Instagram Reels. Live streaming builds real-time connection, while interactive videos boost participation and retention."
   - question: "How is AI changing video production?"
-    answer: "AI enables automated video editing, personalized content generation, and predictive analytics for optimizing video performance — making high-quality production accessible to teams of all sizes."
+    answer: "AI enables automated video editing, personalized content generation, and predictive analytics for optimizing video performance, making high-quality production accessible to teams of all sizes."
 ---
 
 ## Overview and Key Highlights

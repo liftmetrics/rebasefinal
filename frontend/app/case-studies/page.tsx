@@ -46,7 +46,7 @@ export default function CaseStudiesPage() {
       <BlogHero
         badge="Case Studies"
         title="Proven results, real impact"
-        description="From $1B+ in attributed revenue to 12X ROAS — see how we've partnered with brands to drive measurable growth."
+        description="From $1B+ in attributed revenue to 12X ROAS, see how we've partnered with brands to drive measurable growth."
       />
       <BlogGrid blogs={studies} basePath="/case-studies" />
     </>

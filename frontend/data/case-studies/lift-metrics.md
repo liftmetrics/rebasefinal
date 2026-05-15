@@ -8,7 +8,7 @@ client: "Lift Metrics"
 industry: "Agency"
 role: "Founder & CMO"
 headline: "$1B+ CAD in attributed revenue"
-summary: "Lift Metrics is a wholly owned agency pivoted from traditional services to Fractional CMO — powered by AI-first workflows, predictive frameworks, and productized growth services that generated over $1B CAD in attributed client revenue."
+summary: "Lift Metrics is a wholly owned agency pivoted from traditional services to Fractional CMO, powered by AI-first workflows, predictive frameworks, and productized growth services that generated over $1B CAD in attributed client revenue."
 tags: "ai, growth, saas, health-tech, real-estate, strategy"
 faq:
   - question: "How did AI improve marketing performance at Lift Metrics?"
@@ -19,15 +19,15 @@ faq:
 
 ### The Challenge
 
-As the agency founder, the goal was to move beyond the traditional service model and build a scalable growth partner for the SaaS, Health Tech, and Real Estate sectors. Clients navigated dynamic markets — global pandemics, supply chain swings, and interest rate uncertainty — and needed more than just ads. They needed efficiency they could bank on.
+As the agency founder, the goal was to move beyond the traditional service model and build a scalable growth partner for the SaaS, Health Tech, and Real Estate sectors. Clients navigated dynamic markets including global pandemics, supply chain swings, and interest rate uncertainty, and needed more than just ads. They needed efficiency they could bank on.
 
 The objective: fuse advanced data science with high-end creative strategy to lower CAC while scaling volume.
 
 ### Strategic Approach
 
 - **Built AI-First Workflows:** Engineered a predictive framework where AI processed market data to identify opportunities faster than human analysis. Moved from standard A/B testing to multi-variant modeling to find winning creative angles sooner.
-- **Directed Creative Strategy:** Personally led high-level strategy while managing production teams. Developed creative angles and hooks based on deep data insights, ensuring content was commercially effective — not just polished.
-- **Productized Services:** Developed proprietary growth products — the *Sales Accelerator Program* and *AI Accelerator* — to standardize delivery. Teams focused on strategy rather than setup, drastically reducing client ramp-up time.
+- **Directed Creative Strategy:** Personally led high-level strategy while managing production teams. Developed creative angles and hooks based on deep data insights, ensuring content was commercially effective and not just polished.
+- **Productized Services:** Developed proprietary growth products, the *Sales Accelerator Program* and *AI Accelerator*, to standardize delivery. Teams focused on strategy rather than setup, drastically reducing client ramp-up time.
 
 ### Results
 

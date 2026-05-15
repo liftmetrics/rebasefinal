@@ -3,12 +3,12 @@ title: "Oura Ring: Maintaining 5X ROAS Through a Global Rebrand"
 description: "How we orchestrated a seamless global rebrand for Oura Ring while maintaining 5X ROAS across all markets with zero performance disruption."
 date: "2020-08-15"
 thumbnail: "/images/case-studies-portfolio/oura-ring-thumb.png"
-featureImage: "/images/case-studies-portfolio/oura-ring-feature.png"
+featureImage: "/images/main-images/Oura_Main.png"
 client: "Oura Ring"
 industry: "Health Tech"
 role: "Strategy, Media & UX"
 headline: "5X Global ROAS maintained during rebrand"
-summary: "Oura was preparing a major global rebrand while existing campaigns delivered strong results. We orchestrated a phased rollout across time zones, built a modular creative framework, and monitored CPA/ROAS in real-time — maintaining 5X ROAS with zero performance disruption."
+summary: "Oura was preparing a major global rebrand while existing campaigns delivered strong results. We orchestrated a phased rollout across time zones, built a modular creative framework, and monitored CPA/ROAS in real-time, maintaining 5X ROAS with zero performance disruption."
 tags: "health-tech, branding, media, strategy, global"
 faq:
   - question: "How did Oura maintain performance during the rebrand?"
@@ -28,5 +28,5 @@ Oura was preparing a major global rebrand while existing campaigns delivered str
 ### Results
 
 - **5X Global ROAS** maintained post-launch with no performance dip
-- **Retail expansion** — elevated brand strength helped secure Best Buy as a partner
-- **Industry standard** — established the visual identity defining the smart ring category
+- **Retail expansion:** elevated brand strength helped secure Best Buy as a partner
+- **Industry standard:** established the visual identity defining the smart ring category

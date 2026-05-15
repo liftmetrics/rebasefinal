@@ -8,7 +8,7 @@ date: 'April 24, 2025'
 
 ## Overview and Key Highlights
 
-Micro-moments—brief, intent-driven interactions—are reshaping consumer behavior. This project explores how brands can leverage these moments for maximum impact.
+Micro-moments, brief intent-driven interactions, are reshaping consumer behavior. This project explores how brands can leverage these moments for maximum impact.
 
 Key highlights include:
 

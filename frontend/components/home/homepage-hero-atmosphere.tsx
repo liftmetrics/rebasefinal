@@ -13,6 +13,8 @@ const CELL = 280;
 const LINE_ALPHA = 0.034;
 const NODE_ALPHA = 0.052;
 const NODE_RADIUS = 1.1;
+const MAJOR_VERTICAL_LINES = 6;
+const MAJOR_LINE_ALPHA = 0.018;
 
 const LINE_COLOR = "140, 132, 155";
 const NODE_COLOR = "195, 182, 158";
@@ -117,6 +119,50 @@ export function HomepageHeroAtmosphere() {
         const w2 = Math.sin(nx * 1.8 - ny * 3.0 + t * 0.5 + 1.8) * 0.5 + 0.5;
         return 0.70 + 0.30 * (w1 * 0.6 + w2 * 0.4);
       }
+
+      // Larger architectural guides: six quiet verticals, with sparse horizontal companions.
+      context.lineWidth = 0.55;
+      for (let i = 1; i <= MAJOR_VERTICAL_LINES; i++) {
+        const x = (W * i) / (MAJOR_VERTICAL_LINES + 1);
+        const a = MAJOR_LINE_ALPHA * breath * wave(x, H * 0.42) * vignette(x, H * 0.5);
+        if (a < 0.004) continue;
+
+        const stroke = context.createLinearGradient(x, 0, x, H);
+        stroke.addColorStop(0, `rgba(${LINE_COLOR}, 0)`);
+        stroke.addColorStop(0.18, `rgba(${LINE_COLOR}, ${(a * 0.62).toFixed(4)})`);
+        stroke.addColorStop(0.48, `rgba(${LINE_COLOR}, ${a.toFixed(4)})`);
+        stroke.addColorStop(0.82, `rgba(${LINE_COLOR}, ${(a * 0.48).toFixed(4)})`);
+        stroke.addColorStop(1, `rgba(${LINE_COLOR}, 0)`);
+
+        context.beginPath();
+        context.moveTo(x, 0);
+        context.lineTo(x, H);
+        context.strokeStyle = stroke;
+        context.stroke();
+      }
+
+      const majorGap = W / (MAJOR_VERTICAL_LINES + 1);
+      const horizontalLines = Math.max(2, Math.min(4, Math.floor(H / majorGap)));
+      for (let i = 1; i <= horizontalLines; i++) {
+        const y = (H * i) / (horizontalLines + 1);
+        const a = MAJOR_LINE_ALPHA * 0.72 * breath * wave(W * 0.48, y) * vignette(W * 0.5, y);
+        if (a < 0.004) continue;
+
+        const stroke = context.createLinearGradient(0, y, W, y);
+        stroke.addColorStop(0, `rgba(${LINE_COLOR}, 0)`);
+        stroke.addColorStop(0.16, `rgba(${LINE_COLOR}, ${(a * 0.52).toFixed(4)})`);
+        stroke.addColorStop(0.5, `rgba(${LINE_COLOR}, ${a.toFixed(4)})`);
+        stroke.addColorStop(0.84, `rgba(${LINE_COLOR}, ${(a * 0.42).toFixed(4)})`);
+        stroke.addColorStop(1, `rgba(${LINE_COLOR}, 0)`);
+
+        context.beginPath();
+        context.moveTo(0, y);
+        context.lineTo(W, y);
+        context.strokeStyle = stroke;
+        context.stroke();
+      }
+
+      context.lineWidth = 0.5;
 
       for (let r = 0; r <= rows; r++) {
         const y = offsetY + r * CELL;

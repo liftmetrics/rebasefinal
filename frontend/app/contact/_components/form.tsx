@@ -4,9 +4,9 @@ import { useState, type FormEvent } from "react";
 import { Reveal } from "@/components/ui/reveal";
 
 const SERVICE_OPTIONS = [
-  "Build — Website / Application",
-  "Growth — SEO, Conversion & AI Discovery",
-  "Advisory — Strategy Consulting",
+  "Build: Website / Application",
+  "Growth: SEO, Conversion & AI Discovery",
+  "Advisory: Strategy Consulting",
   "Not sure yet",
 ];
 

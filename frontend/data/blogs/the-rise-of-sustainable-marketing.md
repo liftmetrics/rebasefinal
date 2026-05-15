@@ -15,7 +15,7 @@ faq:
 
 ## Overview and Key Highlights
 
-Sustainability is no longer a niche concern — it's a mainstream demand. This article explores how brands can align their marketing strategies with eco-conscious values.
+Sustainability is no longer a niche concern. It's a mainstream demand. This article explores how brands can align their marketing strategies with eco-conscious values.
 
 Key highlights include:
 

@@ -137,7 +137,7 @@
   position: absolute;
   inset: 0;
   z-index: 15;
-  pointer-events: auto;
+  pointer-events: none;
   cursor: default;
   background:
     /* ① Top rim: warm-cream catchlight */
@@ -1318,6 +1318,129 @@ body {
   background-size: 200px 200px;
 }
 
+/* Home 2 admin variant: GSAP-driven high-end atmosphere layered over hp-atm. */
+.home2-gsap-atm {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  --home2-x: 0;
+  --home2-y: 0;
+}
+
+.home2-gsap-atm__field {
+  position: absolute;
+  inset: -12%;
+  z-index: 1;
+  mix-blend-mode: screen;
+  opacity: 0.82;
+  transform:
+    translate3d(
+      calc(var(--home2-x) * -10px),
+      calc(var(--home2-y) * -8px),
+      0
+    )
+    scale(1.02);
+  will-change: transform;
+}
+
+.home2-gsap-atm__blob {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(96px);
+  -webkit-filter: blur(96px);
+  opacity: 0.44;
+  will-change: transform, opacity;
+}
+
+.home2-gsap-atm__blob--warm {
+  width: 48vw;
+  height: 32vw;
+  left: -12%;
+  top: 16%;
+  background:
+    radial-gradient(ellipse at center, rgba(215, 175, 115, 0.18), transparent 68%),
+    radial-gradient(ellipse at center, rgba(245, 228, 195, 0.11), transparent 58%);
+}
+
+.home2-gsap-atm__blob--cool {
+  width: 52vw;
+  height: 34vw;
+  right: -14%;
+  top: 8%;
+  background:
+    radial-gradient(ellipse at center, rgba(91, 91, 214, 0.21), transparent 66%),
+    radial-gradient(ellipse at center, rgba(180, 210, 252, 0.09), transparent 58%);
+}
+
+.home2-gsap-atm__blob--pale {
+  width: 42vw;
+  height: 24vw;
+  left: 30%;
+  bottom: 2%;
+  background:
+    radial-gradient(ellipse at center, rgba(255, 250, 242, 0.12), transparent 62%),
+    radial-gradient(ellipse at center, rgba(123, 111, 237, 0.08), transparent 72%);
+}
+
+.home2-gsap-atm__particles {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 1;
+  mix-blend-mode: screen;
+}
+
+.home2-gsap-atm__particle {
+  position: absolute;
+  left: var(--particle-left);
+  top: var(--particle-top);
+  width: var(--particle-size);
+  height: var(--particle-size);
+  transform: translate3d(var(--particle-px), var(--particle-py), 0);
+  transition: transform 900ms cubic-bezier(0.22, 0.1, 0.25, 1);
+  will-change: transform;
+}
+
+.home2-gsap-atm__particle-dot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  opacity: 0.36;
+  background:
+    radial-gradient(circle, rgba(255, 250, 242, 0.98) 0%, rgba(180, 210, 252, 0.58) 44%, transparent 74%);
+  box-shadow:
+    0 0 12px rgba(255, 250, 242, 0.2),
+    0 0 22px rgba(180, 210, 252, 0.18),
+    0 0 38px rgba(91, 91, 214, 0.1);
+  animation: home2-particle-breathe 7.5s ease-in-out infinite;
+  animation-delay: var(--particle-delay);
+  will-change: transform, opacity;
+}
+
+@keyframes home2-particle-breathe {
+  0%, 100% {
+    filter: blur(0.2px);
+  }
+  50% {
+    filter: blur(0.6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home2-gsap-atm__field {
+    transform: none;
+  }
+  .home2-gsap-atm__particle {
+    transform: none;
+  }
+  .home2-gsap-atm__particle-dot {
+    animation: none;
+  }
+}
+
 /* ── Mobile nav (Rivor-inspired: GSAP timeline + pseudo hamburger) ───────── */
 .mobile-nav-trigger {
   position: relative;
@@ -1490,27 +1613,25 @@ body {
 }
 
 .results-card-media {
-  --results-image-base-opacity: 0.132;  /* +10% from 0.12 */
-  --results-image-color-opacity: 0.264; /* +10% from 0.24 */
-  --results-image-mid-opacity: 0.176;   /* +10% from 0.16 */
-}
-
-.results-card-media--oura {
-  --results-image-base-opacity: 0.144;  /* +20% from 0.12 */
-  --results-image-color-opacity: 0.288; /* +20% from 0.24 */
-  --results-image-mid-opacity: 0.192;   /* +20% from 0.16 */
+  --results-image-base-opacity: 0.22;
+  --results-image-color-opacity: 0.52;
+  --results-image-mid-opacity: 0.34;
+  /* Hover zoom — slow, weighted ease-out so motion lands softly */
+  --results-hover-zoom-duration: 3.4s;
+  --results-hover-zoom-ease: cubic-bezier(0.16, 1, 0.32, 1);
 }
 
 .results-card-image-base {
   opacity: var(--results-image-base-opacity);
+  transition: transform var(--results-hover-zoom-duration) var(--results-hover-zoom-ease);
 }
 
 .results-card-image-reveal {
   clip-path: inset(0 100% 0 0 round 1.75rem);
   animation: results-image-reveal 1800ms var(--ease-premium) 160ms forwards;
   transition:
-    transform 1200ms var(--ease-premium),
-    opacity 700ms var(--ease-premium);
+    transform var(--results-hover-zoom-duration) var(--results-hover-zoom-ease),
+    opacity 900ms var(--ease-premium);
 }
 
 .results-timer-bar {

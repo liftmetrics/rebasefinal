@@ -10,7 +10,7 @@ const OUTCOMES = [
     stat: "3.2×",
     statLabel: "avg organic traffic increase",
     description:
-      "Clients see a meaningful increase in organic discovery within the first 6 months. More traffic from search engines and AI assistants — without increasing ad spend.",
+      "Clients see a meaningful increase in organic discovery within the first 6 months. More traffic from search engines and AI assistants without increasing ad spend.",
     bullets: [
       "Rank for higher-intent keywords",
       "Get cited in AI search results",

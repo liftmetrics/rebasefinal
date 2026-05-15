@@ -21,7 +21,7 @@ export function BuildCTA() {
           </Reveal>
           <Reveal delay={60}>
             <p className="mx-auto mt-6 max-w-[520px] text-[18px] leading-[1.55] text-text-secondary md:text-[20px]">
-              Tell us what you&apos;re building — we&apos;ll map scope, stack, and a
+              Tell us what you&apos;re building. We&apos;ll map scope, stack, and a
               path to launch that matches your growth goals.
             </p>
           </Reveal>

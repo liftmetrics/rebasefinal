@@ -10,7 +10,7 @@ import { BuildCTA } from "./_components/cta";
 export const metadata: Metadata = {
   title: "Build | Rebase",
   description:
-    "Performance-first websites and digital systems — AI-ready, fast, and built to rank and convert.",
+    "Performance-first websites and digital systems that are AI-ready, fast, and built to rank and convert.",
 };
 
 export default function BuildPage() {

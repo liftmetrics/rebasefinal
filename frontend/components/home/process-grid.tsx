@@ -14,7 +14,7 @@ const PROCESS_BLOCKS = [
     number: "02",
     title: "Build",
     description:
-      "Performance-first websites and systems — shipped fast, structured to rank.",
+      "Performance-first websites and systems, shipped fast and structured to rank.",
     icon: "workflow",
   },
   {

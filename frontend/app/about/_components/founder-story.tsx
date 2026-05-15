@@ -107,12 +107,12 @@ export function FounderStory() {
                 <p className="text-[16px] md:text-[17px] leading-[1.65] text-text-secondary">
                   Rebase came from a simple observation: the companies growing
                   fastest weren&apos;t running more campaigns. They had better
-                  infrastructure — faster sites, cleaner data, and systems that
+                  infrastructure: faster sites, cleaner data, and systems that
                   compounded over time.
                 </p>
                 <p className="text-[16px] md:text-[17px] leading-[1.65] text-text-secondary">
                   Before Rebase, I spent 10+ years building and scaling growth
-                  systems across SaaS, health tech, real estate, and automotive —
+                  systems across SaaS, health tech, real estate, and automotive,
                   from Audi Canada and Oura to HeroX and Highstreet. Over
                   $1B+ in attributed revenue. The pattern was always the same:
                   the wins that lasted came from infrastructure, not ads.
@@ -153,7 +153,7 @@ export function FounderStory() {
             <Reveal delay={200}>
               <p className="mt-10 text-[16px] md:text-[17px] leading-[1.65] text-text-secondary max-w-[500px]">
                 Rebase exists to give ambitious companies the same kind of
-                foundation — AI-native, performance-first, built for how
+                foundation: AI-native, performance-first, built for how
                 modern buyers actually find and choose.
               </p>
             </Reveal>

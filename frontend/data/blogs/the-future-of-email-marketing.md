@@ -4,7 +4,7 @@ description: "Explore how email marketing is evolving with AI personalization, i
 date: "May 29, 2025"
 thumbnail: "/images/blog-img/blog-img-4.png"
 featureImage: "/images/blog-img/blog-details-img-1.png"
-summary: "Email marketing remains one of the highest-ROI channels. AI-powered personalization, interactive content, and automated sequences are transforming how brands nurture leads — while privacy regulations reshape data practices."
+summary: "Email marketing remains one of the highest-ROI channels. AI-powered personalization, interactive content, and automated sequences are transforming how brands nurture leads while privacy regulations reshape data practices."
 tags: "email, marketing, ai, automation, privacy"
 faq:
   - question: "Is email marketing still effective?"

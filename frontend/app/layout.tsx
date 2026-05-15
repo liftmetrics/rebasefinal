@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { headers } from "next/headers";
 import "./globals.css";
 import { Nav } from "@/components/site/nav";
 import { Footer } from "@/components/site/footer";
 import { GridOverlay } from "@/components/ui/grid-overlay";
 import { SmoothScrollProvider } from "@/components/ui/smooth-scroll";
 import { CustomCursor } from "@/components/ui/cursor";
-import { SITE_GATE_HEADER } from "@/lib/site-access";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,14 +30,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const headerList = await headers();
-  const sitePasswordGate = headerList.get(SITE_GATE_HEADER) === "1";
-
   return (
     <html
       lang="en"
@@ -48,22 +43,18 @@ export default async function RootLayout({
     >
       <body className="theme-dark min-h-screen flex flex-col bg-dark">
         <SmoothScrollProvider>
-            {sitePasswordGate ? (
-              children
-            ) : (
-              <>
-                <a href="#main-content" className="skip-link">
-                  Skip to main content
-                </a>
-                <GridOverlay />
-                <Nav />
-                <main id="main-content" className="relative z-10 flex-1">
-                  {children}
-                </main>
-                <Footer />
-                <CustomCursor />
-              </>
-            )}
+          <>
+            <a href="#main-content" className="skip-link">
+              Skip to main content
+            </a>
+            <GridOverlay />
+            <Nav />
+            <main id="main-content" className="relative z-10 flex-1">
+              {children}
+            </main>
+            <Footer />
+            <CustomCursor />
+          </>
         </SmoothScrollProvider>
       </body>
     </html>

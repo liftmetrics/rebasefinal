@@ -9,7 +9,7 @@ import { AboutCTA } from "./_components/cta";
 export const metadata: Metadata = {
   title: "About | Rebase",
   description:
-    "Rebase is a growth systems operator — building high-performance digital foundations that help modern companies get found, convert better, and compound growth over time.",
+    "Rebase is a growth systems operator building high-performance digital foundations that help modern companies get found, convert better, and compound growth over time.",
 };
 
 export default function AboutPage() {

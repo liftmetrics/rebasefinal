@@ -5,7 +5,7 @@ import { Reveal } from "@/components/ui/reveal";
 export function GrowthHero() {
   return (
     <section
-      aria-label="Growth — Introduction"
+      aria-label="Growth Introduction"
       className="home-hero-section theme-dark relative overflow-hidden bg-dark pt-40 pb-24 md:pt-52 md:pb-36"
     >
       <HomeHeroAtmosphere variant="growth" />
@@ -28,7 +28,7 @@ export function GrowthHero() {
         <Reveal delay={100}>
           <p className="mt-7 text-[19px] md:text-[22px] leading-[1.5] text-text-secondary max-w-[540px]">
             Discovery, conversion, and performance systems that improve
-            every month — not just at launch.
+            every month, not just at launch.
           </p>
         </Reveal>
 

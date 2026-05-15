@@ -16,7 +16,7 @@ const STEPS = [
     title: "Architecture",
     duration: "Week 2",
     description:
-      "Define information architecture, content model, and technical stack — designed for speed and compounding SEO value.",
+      "Define information architecture, content model, and technical stack, designed for speed and compounding SEO value.",
   },
   {
     number: "03",

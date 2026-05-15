@@ -8,7 +8,7 @@ client: "Covault Technology"
 industry: "SaaS"
 role: "Founder & Product Lead"
 headline: "5X ROAS across national campaigns"
-summary: "National brands offered Co-op funds but execution varied wildly. We designed and launched the Covault platform (patent-pending) — a templated system for brand-safe dealer ads with instant approval, closed-loop attribution, and 5X ROAS across US, Canada, and EMEA."
+summary: "National brands offered Co-op funds but execution varied wildly. We designed and launched the Covault platform (patent-pending), a templated system for brand-safe dealer ads with instant approval, closed-loop attribution, and 5X ROAS across US, Canada, and EMEA."
 tags: "saas, product, attribution, strategy"
 ---
 
@@ -26,4 +26,4 @@ National brands like Honda and Mercury Marine offered Co-op funds to local deale
 
 - **5X ROAS** aggregated across national dealer networks
 - **International adoption** across US, Canada, and EMEA markets
-- **Brick-and-mortar attribution** — linked digital ad spend to physical retail sales
+- **Brick-and-mortar attribution:** linked digital ad spend to physical retail sales

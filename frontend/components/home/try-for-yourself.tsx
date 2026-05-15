@@ -47,7 +47,7 @@ function PerformanceComparison() {
       </div>
 
       <p className="text-[12px] text-text-tertiary text-center mt-4">
-        Lighthouse + AEO readiness — representative of typical improvements
+        Lighthouse + AEO readiness, representative of typical improvements
       </p>
     </div>
   );

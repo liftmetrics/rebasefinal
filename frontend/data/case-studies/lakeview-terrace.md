@@ -28,5 +28,5 @@ Lakeview Terrace was initially designed as a rental building, but the developer 
 ### Results
 
 - **172 units sold** in under 4 months (100% sellout)
-- **Record-breaking launch** — set new regional benchmarks for pricing PSF and sales velocity
-- **Market validation** — proved the viability of the asset class in the region
+- **Record-breaking launch:** set new regional benchmarks for pricing PSF and sales velocity
+- **Market validation:** proved the viability of the asset class in the region

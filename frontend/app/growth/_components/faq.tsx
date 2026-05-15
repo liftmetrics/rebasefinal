@@ -14,7 +14,7 @@ const FAQS = [
   },
   {
     q: "What's the minimum engagement?",
-    a: "We recommend 6 months. Growth systems need time to compound — one-month experiments rarely produce sustainable results.",
+    a: "We recommend 6 months. Growth systems need time to compound, and one-month experiments rarely produce sustainable results.",
   },
   {
     q: "How is this different from an agency retainer?",
@@ -22,7 +22,7 @@ const FAQS = [
   },
   {
     q: "Can you work alongside our internal team?",
-    a: "Most clients have internal marketing teams. We embed alongside them — providing senior strategy and specialized expertise they don't have in-house.",
+    a: "Most clients have internal marketing teams. We embed alongside them, providing senior strategy and specialized expertise they don't have in-house.",
   },
 ];
 

@@ -8,7 +8,7 @@ client: "Warp Academy"
 industry: "eLearning"
 role: "Strategy & Media Buying"
 headline: "4X ROAS on seasonal promotions"
-summary: "Warp Academy had a large YouTube audience for Ableton training but needed to convert to membership sales. We rebuilt the LMS, designed seasonal revenue sprints, and built lifecycle automation — delivering 4X ROAS on seasonal campaigns and 5X on retargeting."
+summary: "Warp Academy had a large YouTube audience for Ableton training but needed to convert to membership sales. We rebuilt the LMS, designed seasonal revenue sprints, and built lifecycle automation, delivering 4X ROAS on seasonal campaigns and 5X on retargeting."
 tags: "elearning, strategy, media-buying, automation"
 ---
 
@@ -26,4 +26,4 @@ Warp Academy delivered top-tier Ableton training with a highly engaged YouTube a
 
 - **4X ROAS** on seasonal campaigns (net profit after discounts)
 - **5X ROAS** on automated retargeting flows
-- **Community validation** — increased ARPU while maintaining reputation in the music community
+- **Community validation:** increased ARPU while maintaining reputation in the music community

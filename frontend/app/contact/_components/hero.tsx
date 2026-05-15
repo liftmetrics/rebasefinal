@@ -4,7 +4,7 @@ import { Reveal } from "@/components/ui/reveal";
 export function ContactHero() {
   return (
     <section
-      aria-label="Contact — Introduction"
+      aria-label="Contact Introduction"
       className="home-hero-section theme-dark relative overflow-hidden bg-dark pt-40 pb-16 md:pt-52 md:pb-20"
     >
       <HomeHeroAtmosphere variant="contact" />

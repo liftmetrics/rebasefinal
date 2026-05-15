@@ -123,7 +123,7 @@ export function Nav() {
           <Link
             href="/"
             className="flex select-none cursor-pointer items-center rounded text-text-primary hover:text-accent"
-            aria-label="Rebase — home"
+            aria-label="Rebase home"
             style={{ transition: `color 520ms ${EASE}` }}
           >
             <span className="text-[15px] font-bold tracking-[0.04em]">

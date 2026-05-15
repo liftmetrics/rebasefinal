@@ -149,6 +149,10 @@ This is the clearest example of **dark glass + indigo hue**: a diagonal frosted 
 | Radial vignette | `#020107` at **16–28%** opacity toward edges |
 | Bottom weight | `#030208` stacking toward base |
 
+Homepage atmosphere canvas (`HomepageHeroAtmosphere`) includes a very subtle large-grid pass: **six vertical architectural guides** plus sparse horizontal companions, using `rgba(140,132,155, ~0.018)` at peak alpha before the finer 280px lattice pass.
+
+`/home2` is the homepage test variant with an added GSAP atmosphere layer (`Home2GsapAtmosphere`) over the same canvas lattice. It uses slow 22–36s blob drift, mouse-weighted parallax, and low-alpha warm champagne (`#D7AF73`, `#F5E4C3`) plus indigo/cool speculars (`#5B5BD6`, `#B4D2FC`) with heavy blur so the movement reads as premium background depth, not foreground animation. The `/home2` hero also enables a very sparse particle layer: 12 tiny pale/cool points at ~18–34% opacity with slow drift and light cursor-weighted parallax.
+
 ### 5.3 Method section (`.method-glass`, `.method-atm__*`)
 
 - **Foundation blobs:** Near **`#030209`**, **`#08051C`**, **`#040826`** (deep indigo blacks) in heavy blur.
@@ -203,6 +207,9 @@ Buttons (`.c-btn--primary` / `--secondary`) combine **glass**, **accent wipe** o
 
 | Date | Change |
 |------|--------|
+| 2026-05-15 | Added sparse interactive particles to the `/home2` hero atmosphere, keeping them low-alpha and cursor-weighted only. |
+| 2026-05-15 | Added `/home2` homepage test variant with GSAP-driven atmospheric blob drift layered over the existing homepage lattice. |
+| 2026-05-14 | Restored subtle large-grid guides in the homepage hero atmosphere: six quiet verticals with sparse horizontal companions behind the fine lattice. |
 | 2026-04-28 | Added full-width animated Growth trajectory chart with real-client-data framing and three indexed series for AI citations, SEO demand, and organic direct hits. |
 | 2026-04-28 | Added Results carousel case-study imagery treatment: enlarged stat card, slow color-image reveal, and 10-second timer progress bar. |
 | 2026-04-28 | Final dark-only premium pass: stronger text contrast, quieter spaced grid guides, more luminous hero glass, standardized hover motion, and no separate hero foreground glass container. |

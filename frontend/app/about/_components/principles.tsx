@@ -4,7 +4,7 @@ const PRINCIPLES = [
   {
     number: "01",
     title: "Operator, not entertainer",
-    body: "Nothing is trendy for its own sake. Every decision is tied to outcomes — performance, revenue, or compounding advantage.",
+    body: "Nothing is trendy for its own sake. Every decision is tied to outcomes: performance, revenue, or compounding advantage.",
   },
   {
     number: "02",

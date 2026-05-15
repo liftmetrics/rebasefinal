@@ -19,25 +19,11 @@ const RESULTS = [
     project: "SQ5 Launch",
     stat: "92%",
     statLabel: "reduction in CPM",
-    image: "/images/case-studies-portfolio/audi-canada-feature.png",
+    image: "/images/main-images/Audi_Main.png",
     bullets: [
       "92% reduction in in-market CPM",
       "Content-led launch system increased efficiency without relying on search bidding wars",
       "Built a library of assets that continued working after launch",
-    ],
-  },
-  {
-    id: "highstreet",
-    tab: "HIGHSTREET",
-    client: "Highstreet",
-    project: "Lakeview Terrace",
-    stat: "172",
-    statLabel: "units sold in 4 months",
-    image: "/images/case-studies-portfolio/lakeview-terrace-feature.png",
-    bullets: [
-      "172 units sold in under 4 months",
-      "Brand, website, and launch system built in under 30 days",
-      "Helped validate the market and accelerate sell-through",
     ],
   },
   {
@@ -47,7 +33,7 @@ const RESULTS = [
     project: "Platform Growth System",
     stat: "40%",
     statLabel: "lower qualified CAC",
-    image: "/images/case-studies-portfolio/herox-feature.png",
+    image: "/images/main-images/HeroX_Main.png",
     bullets: [
       "Qualified CAC reduced by 40%",
       "UX, onboarding, and messaging simplified for higher-quality participation",
@@ -61,7 +47,7 @@ const RESULTS = [
     project: "Global Rebrand Support",
     stat: "5X",
     statLabel: "global ROAS maintained",
-    image: "/images/case-studies-portfolio/oura-ring-feature.png",
+    image: "/images/main-images/Oura_Main.png",
     bullets: [
       "Maintained 5X global ROAS during rebrand",
       "Modular creative system enabled seamless global rollout",
@@ -75,7 +61,7 @@ const RESULTS = [
     project: "Evolve App & Spirit of Rugby",
     stat: "35",
     statLabel: "training modules in-app",
-    image: "/images/case-studies-portfolio/rugby-canada-feature.png",
+    image: "/images/main-images/Rugby_Main.png",
     bullets: [
       "Developed 35 training modules in-app for the Evolve Fitness App launch on a tight athlete-season timeline",
       "Dual-stream production: form-first app tutorials plus cinematic brand footage, including the national Spirit of Rugby film",
@@ -91,7 +77,7 @@ const RESULTS = [
     statLabel: "ROAS on influencer-led system",
     image: "/images/case-studies-portfolio/powerdot-feature.png",
     bullets: [
-      "12X ROAS from a structured creative and community system—not one-off campaigns",
+      "12X ROAS from a structured creative and community system, not one-off campaigns",
       "UGC and niche depth (CrossFit, UFC) built trust before broad scale",
       "Performance and positioning supported Therabody’s acquisition of PowerDot",
     ],
@@ -159,7 +145,7 @@ export function ResultsCarousel() {
 
             {/* ── Stat card ── */}
             <div
-              className={`group/results-card results-card-media relative isolate flex min-h-[380px] overflow-hidden rounded-[1.75rem] p-10 md:min-h-[440px] md:p-16${result.id === "oura" ? " results-card-media--oura" : ""}`}
+              className="group/results-card results-card-media relative isolate flex min-h-[380px] overflow-hidden rounded-[1.75rem] p-10 md:min-h-[440px] md:p-16"
               style={{
                 backgroundColor: C.card,
                 border: `1px solid ${C.border}`,
@@ -173,7 +159,7 @@ export function ResultsCarousel() {
                 aria-hidden="true"
                 fill
                 sizes="(min-width: 768px) 50vw, 100vw"
-                className="results-card-image-base pointer-events-none absolute inset-0 z-0 scale-105 object-cover blur-[2px] grayscale saturate-[0.85]"
+                className="results-card-image-base pointer-events-none absolute inset-0 z-0 scale-105 object-cover blur-[1px] grayscale saturate-[0.92] group-hover/results-card:scale-[1.058]"
               />
               <Image
                 key={`${result.image}-color`}
@@ -182,13 +168,13 @@ export function ResultsCarousel() {
                 aria-hidden="true"
                 fill
                 sizes="(min-width: 768px) 50vw, 100vw"
-                className="results-card-image-reveal pointer-events-none absolute inset-0 z-0 scale-105 object-cover blur-[0.8px] saturate-[1.12] group-hover/results-card:scale-[1.075]"
+                className="results-card-image-reveal pointer-events-none absolute inset-0 z-0 scale-105 object-cover blur-[0.6px] saturate-[1.18] group-hover/results-card:scale-[1.065]"
               />
               <div
                 className="pointer-events-none absolute inset-0 z-[1]"
                 style={{
                   background:
-                    "linear-gradient(180deg, rgba(10,10,10,0.62) 0%, rgba(10,10,10,0.74) 42%, rgba(10,10,10,0.9) 100%), radial-gradient(ellipse 72% 58% at 50% 18%, rgba(255,255,255,0.08), transparent 70%), radial-gradient(ellipse 70% 70% at 86% 12%, rgba(91,91,214,0.12), transparent 62%)",
+                    "linear-gradient(180deg, rgba(10,10,10,0.38) 0%, rgba(10,10,10,0.5) 38%, rgba(10,10,10,0.68) 100%), radial-gradient(ellipse 72% 58% at 50% 18%, rgba(255,255,255,0.1), transparent 70%), radial-gradient(ellipse 70% 70% at 86% 12%, rgba(91,91,214,0.14), transparent 62%)",
                 }}
               />
               <div className="pointer-events-none absolute inset-0 z-[2] rounded-[1.75rem] shadow-[inset_0_1px_0_rgba(255,255,255,0.1),inset_0_-1px_0_rgba(0,0,0,0.32)]" />
